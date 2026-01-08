@@ -122,12 +122,6 @@ public class DyedColorRegistry {
         } catch (IOException e) {
             BCLogger.error("Failed to load dye color registry: {}", e.getMessage());
         }
-
-        BCLogger.info("Unique dye colors breakdown:");
-        for (ColorEntry entry : uniqueColors) {
-            BCLogger.info("  typeId={} rgb=0x{} category={}",
-                    entry.typeId, Integer.toHexString(entry.rgb), entry.category);
-        }
     }
 
     /**

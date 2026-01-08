@@ -1,7 +1,3 @@
-/*
- * MIT License
- * Copyright (c) 2025 Builders Companion
- */
 package com.builderscompanion.core.util;
 
 import com.builderscompanion.core.config.DimensionConfig;

@@ -40,9 +40,9 @@ import java.util.Set;
  * );
  *
  * if (metadata != null) {
- *     System.out.println("Source mod: " + metadata.modId);
- *     System.out.println("Temperature: " + metadata.temperature);
- *     System.out.println("Moisture: " + metadata.moisture);
+ *     BCLogger.info("Source mod: " + metadata.modId);
+ *     BCLogger.info("Temperature: " + metadata.temperature);
+ *     BCLogger.info("Moisture: " + metadata.moisture);
  * }
  * }</pre>
  *

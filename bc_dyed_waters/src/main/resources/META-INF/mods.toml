@@ -30,3 +30,16 @@ versionRange="[1.20.1-1.0.0,)"
 ordering="AFTER"
 side="BOTH"
 
+[[dependencies.dyed_waters]]
+modId="jei"
+mandatory=false
+versionRange="[15.2.0.112,)"
+ordering="AFTER"
+side="CLIENT"
+
+[[dependencies.dyed_waters]]
+modId="emi"
+mandatory=false
+versionRange="[1.1.0,)"
+ordering="AFTER"
+side="CLIENT"

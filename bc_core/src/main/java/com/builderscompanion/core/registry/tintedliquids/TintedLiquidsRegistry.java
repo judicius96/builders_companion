@@ -1,9 +1,12 @@
 package com.builderscompanion.core.registry.tintedliquids;
 
 import com.builderscompanion.core.BCCore;
+import com.builderscompanion.core.api.TintedLiquidProviderRegistry;
 import com.builderscompanion.core.util.BCLogger;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.BlockGetter;
@@ -18,12 +21,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.MapColor;
+
 import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.minecraftforge.fluids.FluidType;
 import net.minecraftforge.fluids.ForgeFlowingFluid;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
+import com.builderscompanion.core.api.TintedLiquidProviderRegistry;
 
 import java.util.HashMap;
 import java.util.List;
@@ -125,6 +130,22 @@ public class TintedLiquidsRegistry {
                     () -> new FluidType(FluidType.Properties.create()
                             .density(1000)
                             .viscosity(1000)) {
+
+                        @Override
+                        public Component getDescription() {
+                            // Get the display name from the provider registry
+                            Component baseName = TintedLiquidProviderRegistry.getDisplayName(typeId);
+                            if (baseName == null) {
+                                return Component.literal("Tinted Water");
+                            }
+
+                            // Add variant prefix if needed (Infused/Radiant)
+                            String prefix = getVariantPrefix(typeId);
+                            if (prefix.isEmpty()) {
+                                return baseName;
+                            }
+                            return Component.literal(prefix + baseName.getString());
+                        }
 
                         @Override
                         public void initializeClient(java.util.function.Consumer<IClientFluidTypeExtensions> consumer) {
@@ -232,15 +253,6 @@ public class TintedLiquidsRegistry {
         }
 
         BCLogger.info("Populated fluid arrays for {} types", fluidTypeRegistry.size());
-
-        /* Debug check
-        if (fluidTypeRegistry.containsKey(76)) {
-            BCLogger.info("TypeId 76 exists in registry!");
-            BCLogger.info("  LIQUID_BLOCKS[76] = {}", LIQUID_BLOCKS[76]);
-        } else {
-            BCLogger.error("TypeId 76 NOT in registry! Keys present: {}", fluidTypeRegistry.keySet());
-        }
-        */
     }
 
     /* -------------------------------------------------------------------------
@@ -321,6 +333,15 @@ public class TintedLiquidsRegistry {
             // Vanilla water behavior: can be replaced from below by NON-water.
             return direction == Direction.DOWN && !fluid.is(FluidTags.WATER);
         }
+    }
+    private static String getVariantPrefix(int typeId) {
+        if (!isDyeType(typeId)) return "";
+        return switch (dyeVariant(typeId)) {
+            case 1 -> "Infused ";
+            case 2 -> "Radiant ";
+            case 3 -> "Infused Radiant ";
+            default -> "";
+        };
     }
 }
 

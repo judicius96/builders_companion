@@ -163,7 +163,7 @@ public class TintedWaterBucketItem extends BucketItem {
     }
 
     private static boolean isDyeType(int typeId) {
-        // Match your clamp logic conceptually (start at DYE_START, 4-wide blocks)
+        // Clamp Logic (start at DYE_START, 4-wide blocks)
         return typeId >= DYE_START;
     }
 

@@ -1,8 +1,3 @@
-/*
- * MIT License
- *
- * Copyright (c) 2025 Builders Companion
- */
 package com.builderscompanion.core.commands;
 
 import com.builderscompanion.core.BCCore;

@@ -57,7 +57,7 @@ public class TintedBucketEvents {
 
         int typeId = -1;
 
-        // CASE A: Our tinted water
+        // CASE A: tinted water
         Fluid fluid = fluidState.getType();
         for (int i = 0; i < TintedLiquidsRegistry.STILL_FLUIDS.length; i++) {
             Fluid still = TintedLiquidsRegistry.STILL_FLUIDS[i];
@@ -91,7 +91,7 @@ public class TintedBucketEvents {
         }
 
 
-        // Remove the source block like vanilla does
+        // Remove the source block like vanilla
         BlockState state = level.getBlockState(pos);
         if (state.getBlock() instanceof BucketPickup pickup) {
             ItemStack removed = pickup.pickupBlock(level, pos, state);
@@ -106,7 +106,7 @@ public class TintedBucketEvents {
         ItemStack tintedBucket = new ItemStack(TintedLiquidsItems.TINTED_WATER_BUCKET.get());
         TintedWaterBucketItem.setTypeId(tintedBucket, typeId);
 
-        // Tell Forge we handled it
+        // Tell Forge we handled to back off
         event.setFilledBucket(tintedBucket);
         event.setResult(Event.Result.ALLOW);
 

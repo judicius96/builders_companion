@@ -44,7 +44,7 @@ public class DyedBucketEvents {
             return;
         }
 
-        // Check if it's one of our dyed fluids
+        // Check if it's a dyed fluid
         Fluid fluid = fluidState.getType();
         int typeId = -1;
 
@@ -86,8 +86,6 @@ public class DyedBucketEvents {
         if (player != null) {
             player.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true);
         }
-
-        BCLogger.info("DyedBucketEvents: Picked up dyed water typeId={} at {}", typeId, pos);
     }
 
 

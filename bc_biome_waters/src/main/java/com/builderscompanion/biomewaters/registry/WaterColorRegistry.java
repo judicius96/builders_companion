@@ -132,22 +132,11 @@ public class WaterColorRegistry {
             BCLogger.info("  Total entries: {}", totalEntries);
             BCLogger.info("  Filtered (default color): {}", defaultColorCount);
             BCLogger.info("  Biome colors: {}", biomeColors.size());
-            BCLogger.info("  Dye colors: {}", dyeColors.size());
             BCLogger.info("  Unique colors to register: {}", uniqueColors.size());
 
         } catch (IOException e) {
             BCLogger.error("Failed to load water color registry: {}", e.getMessage());
         }
-        /* Debug
-        BCLogger.info("Unique colors breakdown:");
-        for (ColorEntry entry : uniqueColors.values()) {
-            BCLogger.info(
-                    "  typeId={} rgb=0x{} category={}",
-                    entry.typeId,
-                    Integer.toHexString(entry.rgb),
-                    entry.category
-            );
-        }*/
     }
 
     public static ColorEntry getEntryByTypeId(int typeId) {
