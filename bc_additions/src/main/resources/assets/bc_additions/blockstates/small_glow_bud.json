@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=up,waterlogged=false":   { "model": "bc_additions:block/small_glow_bud" },
+    "facing=down,waterlogged=false": { "model": "bc_additions:block/small_glow_bud", "x": 180 },
+
+    "facing=north,waterlogged=false": { "model": "bc_additions:block/small_glow_bud", "x": 90 },
+    "facing=south,waterlogged=false": { "model": "bc_additions:block/small_glow_bud", "x": 90, "y": 180 },
+    "facing=west,waterlogged=false":  { "model": "bc_additions:block/small_glow_bud", "x": 90, "y": 270 },
+    "facing=east,waterlogged=false":  { "model": "bc_additions:block/small_glow_bud", "x": 90, "y": 90 },
+
+    "facing=up,waterlogged=true":   { "model": "bc_additions:block/small_glow_bud" },
+    "facing=down,waterlogged=true": { "model": "bc_additions:block/small_glow_bud", "x": 180 },
+
+    "facing=north,waterlogged=true": { "model": "bc_additions:block/small_glow_bud", "x": 90 },
+    "facing=south,waterlogged=true": { "model": "bc_additions:block/small_glow_bud", "x": 90, "y": 180 },
+    "facing=west,waterlogged=true":  { "model": "bc_additions:block/small_glow_bud", "x": 90, "y": 270 },
+    "facing=east,waterlogged=true":  { "model": "bc_additions:block/small_glow_bud", "x": 90, "y": 90 }
+  }
+}

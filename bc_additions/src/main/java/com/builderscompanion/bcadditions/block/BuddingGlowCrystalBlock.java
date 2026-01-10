@@ -1,5 +1,6 @@
-package com.builderscompanion.bcadditions.boprosequartz;
+package com.builderscompanion.bcadditions.block;
 
+import com.builderscompanion.bcadditions.registry.BCAdditionsBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -11,17 +12,14 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 
-public class BuddingRoseQuartzBlock extends BuddingAmethystBlock {
+public class BuddingGlowCrystalBlock extends BuddingAmethystBlock {
 
-    public BuddingRoseQuartzBlock(Properties props) {
+    public BuddingGlowCrystalBlock(Properties props) {
         super(props);
     }
 
     @Override
     public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        // Feature gate: if BoP buds are not resolved, do nothing.
-        if (!BopRoseQuartz.ready()) return;
-
         // Match vanilla budding amethyst tick chance (1 in 5)
         if (random.nextInt(5) != 0) return;
 
@@ -31,10 +29,10 @@ public class BuddingRoseQuartzBlock extends BuddingAmethystBlock {
 
         Block next = null;
 
-        Block smallBud = BopRoseQuartz.SMALL;
-        Block mediumBud = BopRoseQuartz.MEDIUM;
-        Block largeBud = BopRoseQuartz.LARGE;
-        Block cluster = BopRoseQuartz.CLUSTER;
+        Block smallBud  = BCAdditionsBlocks.SMALL_GLOW_BUD.get();
+        Block mediumBud = BCAdditionsBlocks.MEDIUM_GLOW_BUD.get();
+        Block largeBud  = BCAdditionsBlocks.LARGE_GLOW_BUD.get();
+        Block cluster   = BCAdditionsBlocks.GLOW_CLUSTER.get();
 
         if (canGrowNewBud(targetState)) {
             next = smallBud;

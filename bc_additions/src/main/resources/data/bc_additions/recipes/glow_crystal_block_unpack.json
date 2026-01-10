@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "bc_additions:glow_crystal_block"
+    }
+  ],
+  "result": {
+    "item": "bc_additions:glow_shard",
+    "count": 4
+  }
+}

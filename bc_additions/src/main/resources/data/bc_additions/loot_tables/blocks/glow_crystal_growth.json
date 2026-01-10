@@ -1,0 +1,63 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "bc_additions:glow_shard",
+              "functions": [{ "function": "minecraft:set_count", "count": 1 }],
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "bc_additions:glow_crystal_growth",
+                  "properties": { "stage": "1" }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "bc_additions:glow_shard",
+              "functions": [{ "function": "minecraft:set_count", "count": 2 }],
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "bc_additions:glow_crystal_growth",
+                  "properties": { "stage": "2" }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "bc_additions:glow_shard",
+              "functions": [{ "function": "minecraft:set_count", "count": 3 }],
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "bc_additions:glow_crystal_growth",
+                  "properties": { "stage": "3" }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "bc_additions:glow_shard",
+              "functions": [{ "function": "minecraft:set_count", "count": 4 }],
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "bc_additions:glow_crystal_growth",
+                  "properties": { "stage": "4" }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "bc_additions:block/warding_core" }
+  }
+}

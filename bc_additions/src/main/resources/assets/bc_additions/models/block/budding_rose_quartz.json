@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/budding_amethyst",
   "textures": {
     "all": "bc_additions:block/budding_rose_quartz"
   }

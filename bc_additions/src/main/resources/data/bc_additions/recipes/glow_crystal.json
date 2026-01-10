@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "SAS",
+    " G "
+  ],
+  "key": {
+    "G": { "item": "minecraft:glowstone_dust" },
+    "S": { "item": "minecraft:glass" },
+    "A": { "item": "minecraft:amethyst_shard" }
+  },
+  "result": {
+    "item": "bc_additions:glow_crystal",
+    "count": 4
+  }
+}

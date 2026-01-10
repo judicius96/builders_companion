@@ -1,19 +1,12 @@
 package com.builderscompanion.bcadditions;
 
-import com.builderscompanion.bcadditions.boprosequartz.BuddingRoseQuartzBlock;
 import com.mojang.logging.LogUtils;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
 import org.slf4j.Logger;
 
 /**
@@ -23,6 +16,7 @@ import org.slf4j.Logger;
  *
  * Current Content:
  * - Rose Quartz Geode (Biomes O' Plenty integration)
+ * - Glow Crystals (growth chain + projector block)
  *
  * @version 1.0.0
  */
@@ -32,48 +26,30 @@ public class BCAdditions {
     public static final String MODID = "bc_additions";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    // Deferred Registers
-    public static final DeferredRegister<Block> BLOCKS =
-            DeferredRegister.create(ForgeRegistries.BLOCKS, MODID);
-
-    public static final DeferredRegister<Item> ITEMS =
-            DeferredRegister.create(ForgeRegistries.ITEMS, MODID);
-
-    // Blocks
-    public static final RegistryObject<Block> BUDDING_ROSE_QUARTZ = BLOCKS.register(
-            "budding_rose_quartz",
-            () -> new BuddingRoseQuartzBlock(
-                    BlockBehaviour.Properties.of()
-                            .strength(1.5F)
-                            .sound(SoundType.AMETHYST)
-                            .requiresCorrectToolForDrops()
-                            .randomTicks()
-                            .lightLevel(state -> 10)
-            )
-    );
-
-    // Block Items
-    public static final RegistryObject<Item> BUDDING_ROSE_QUARTZ_ITEM = ITEMS.register(
-            "budding_rose_quartz",
-            () -> new BlockItem(BUDDING_ROSE_QUARTZ.get(), new Item.Properties())
-    );
-
     public BCAdditions() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
-        BLOCKS.register(modEventBus);
-        ITEMS.register(modEventBus);
+        // Registries
+        com.builderscompanion.bcadditions.registry.BCAdditionsBlocks.BLOCKS.register(modEventBus);
+        com.builderscompanion.bcadditions.registry.BCAdditionsBlocks.ITEMS.register(modEventBus);
+        com.builderscompanion.bcadditions.registry.BCAdditionsItems.ITEMS.register(modEventBus);
+        com.builderscompanion.bcadditions.registry.BCAdditionsBlockEntities.BLOCK_ENTITIES.register(modEventBus);
         com.builderscompanion.bcadditions.enchantment.ModEnchantments.ENCHANTMENTS.register(modEventBus);
 
-
+        // Config + setup
+        ModLoadingContext.get().registerConfig(
+                ModConfig.Type.COMMON,
+                com.builderscompanion.bcadditions.config.BCAdditionsConfig.COMMON_SPEC
+        );
         modEventBus.addListener(this::commonSetup);
 
-        LOGGER.info("Builders Companion: Builders Delight Additions initializing...");
+        LOGGER.info("Builders Companion: Additions initializing...");
     }
-
 
     private void commonSetup(final FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
+            com.builderscompanion.bcadditions.boprosequartz.BopRoseQuartz.resolveOrSkip();
+            com.builderscompanion.bcadditions.world.BCAdditionsCauldronInteractions.register();
             com.builderscompanion.bcadditions.boprosequartz.BopRoseQuartz.resolveOrSkip();
 
             if (com.builderscompanion.bcadditions.boprosequartz.BopRoseQuartz.ready()) {
@@ -83,6 +59,6 @@ public class BCAdditions {
             }
         });
 
-        LOGGER.info("BC BD Additions: Common setup scheduled");
+        LOGGER.info("BC Additions: Common setup scheduled");
     }
 }

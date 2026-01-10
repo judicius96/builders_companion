@@ -1,0 +1,211 @@
+package com.builderscompanion.bcadditions.registry;
+
+import com.builderscompanion.bcadditions.BCAdditions;
+import com.builderscompanion.bcadditions.block.BuddingGlowCrystalBlock;
+import com.builderscompanion.bcadditions.block.GlowCrystalBlock;
+import com.builderscompanion.bcadditions.block.BuddingRoseQuartzBlock;
+import com.builderscompanion.bcadditions.block.WardingCoreBlock;
+import com.builderscompanion.bcadditions.block.WardingEffigyBlock;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.AmethystClusterBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+import java.util.function.Supplier;
+
+public final class BCAdditionsBlocks {
+
+    public static final DeferredRegister<Block> BLOCKS =
+            DeferredRegister.create(ForgeRegistries.BLOCKS, BCAdditions.MODID);
+
+    public static final DeferredRegister<Item> ITEMS =
+            DeferredRegister.create(ForgeRegistries.ITEMS, BCAdditions.MODID);
+
+    // ===== Glow Crystals =====
+
+    // Projector / utility block (stacking 1–4 + projected lighting via BE)
+    public static final RegistryObject<Block> GLOW_CRYSTAL_BLOCK = register(
+            "glow_crystal",
+            () -> new GlowCrystalBlock(
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.COLOR_LIGHT_BLUE)
+                            .strength(0.3F)
+                            .sound(SoundType.AMETHYST)
+                            .noOcclusion()
+                            .lightLevel(state -> 15)
+                            .pushReaction(PushReaction.DESTROY)
+            )
+    );
+
+    // Growth source
+    public static final RegistryObject<Block> BUDDING_GLOW_CRYSTAL = register(
+            "budding_glow_crystal",
+            () -> new BuddingGlowCrystalBlock(
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.COLOR_LIGHT_BLUE)
+                            .strength(1.5F)
+                            .sound(SoundType.AMETHYST)
+                            .randomTicks()
+                            .requiresCorrectToolForDrops()
+                            .lightLevel(state -> 2)
+            )
+    );
+
+    // Bud stages + cluster (use vanilla AmethystClusterBlock; Forge 1.20.1 ctor is (int,int,Properties))
+    public static final RegistryObject<Block> SMALL_GLOW_BUD = register(
+            "small_glow_bud",
+            () -> new AmethystClusterBlock(
+                    4, 3,
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.COLOR_LIGHT_BLUE)
+                            .strength(1.0F)
+                            .sound(SoundType.AMETHYST)
+                            .noOcclusion()
+                            .requiresCorrectToolForDrops()
+            )
+    );
+
+    public static final RegistryObject<Block> MEDIUM_GLOW_BUD = register(
+            "medium_glow_bud",
+            () -> new AmethystClusterBlock(
+                    5, 4,
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.COLOR_LIGHT_BLUE)
+                            .strength(1.0F)
+                            .sound(SoundType.AMETHYST)
+                            .noOcclusion()
+                            .requiresCorrectToolForDrops()
+            )
+    );
+
+    public static final RegistryObject<Block> LARGE_GLOW_BUD = register(
+            "large_glow_bud",
+            () -> new AmethystClusterBlock(
+                    7, 5,
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.COLOR_LIGHT_BLUE)
+                            .strength(1.0F)
+                            .sound(SoundType.AMETHYST)
+                            .noOcclusion()
+                            .requiresCorrectToolForDrops()
+            )
+    );
+
+    public static final RegistryObject<Block> GLOW_CLUSTER = register(
+            "glow_cluster",
+            () -> new AmethystClusterBlock(
+                    9, 7,
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.COLOR_LIGHT_BLUE)
+                            .strength(1.5F)
+                            .sound(SoundType.AMETHYST_CLUSTER)
+                            .noOcclusion()
+                            .requiresCorrectToolForDrops()
+            )
+    );
+
+    // Item: Glow Shard (the harvest)
+    public static final RegistryObject<Item> GLOW_SHARD = ITEMS.register(
+            "glow_shard",
+            () -> new com.builderscompanion.bcadditions.item.GlowShardItem(new Item.Properties())
+    );
+
+    // building block
+    public static final RegistryObject<Block> GLOW_CRYSTAL_STORAGE_BLOCK = register(
+            "glow_crystal_block",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_YELLOW) // pick what you want; purely map color
+                    .strength(1.5F)
+                    .sound(SoundType.AMETHYST)
+                    .requiresCorrectToolForDrops()
+            )
+    );
+
+    private static RegistryObject<Block> registerBlockOnly(String id, Supplier<Block> blockSupplier) {
+        return BLOCKS.register(id, blockSupplier);
+    }
+
+    public static final RegistryObject<Block> GLOW_CRYSTAL_GROWTH = registerBlockOnly(
+            "glow_crystal_growth",
+            () -> new com.builderscompanion.bcadditions.block.GlowCrystalGrowthBlock(
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.COLOR_LIGHT_BLUE)
+                            .noOcclusion()
+                            .strength(0.3F)
+                            .sound(SoundType.AMETHYST)
+                            .lightLevel(s -> 6) // optional
+            )
+    );
+
+
+    // ===== Rose Quartz =====
+
+    public static final RegistryObject<Block> BUDDING_ROSE_QUARTZ = register(
+            "budding_rose_quartz",
+            () -> new BuddingRoseQuartzBlock(
+                    BlockBehaviour.Properties.of()
+                            .strength(1.5F)
+                            .sound(SoundType.AMETHYST)
+                            .requiresCorrectToolForDrops()
+                            .randomTicks()
+            )
+    );
+
+    // ===== Patrol Wards =====
+
+    public static final RegistryObject<Block> WARDING_CORE = register(
+            "warding_core",
+            () -> new WardingCoreBlock(
+                    BlockBehaviour.Properties.of()
+                            .strength(2.0F)
+                            .sound(SoundType.STONE)
+            )
+    );
+
+    public static final RegistryObject<Block> WARDING_EFFIGY = register(
+            "warding_effigy",
+            () -> new WardingEffigyBlock(
+                    BlockBehaviour.Properties.of()
+                            .strength(1.0F)
+                            .sound(SoundType.BONE_BLOCK)
+                            .noOcclusion()
+            )
+    );
+
+    private static RegistryObject<Block> register(String id, Supplier<Block> blockSupplier) {
+        RegistryObject<Block> reg = BLOCKS.register(id, blockSupplier);
+        ITEMS.register(id, () -> new BlockItem(reg.get(), new Item.Properties()));
+        return reg;
+    }
+
+    @Mod.EventBusSubscriber(modid = BCAdditions.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
+    public static final class CreativeTabHook {
+        @SubscribeEvent
+        public static void onBuildCreativeTab(BuildCreativeModeTabContentsEvent e) {
+            if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+                e.accept(WARDING_CORE.get().asItem());
+                e.accept(WARDING_EFFIGY.get().asItem());
+                e.accept(GLOW_CRYSTAL_BLOCK.get().asItem());
+            }
+        }
+    }
+
+    public static void register(IEventBus bus) {
+        BLOCKS.register(bus);
+        ITEMS.register(bus);
+    }
+
+    private BCAdditionsBlocks() {}
+}

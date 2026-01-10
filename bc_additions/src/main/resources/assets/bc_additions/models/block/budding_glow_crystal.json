@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/budding_amethyst",
+  "textures": {
+    "all": "bc_additions:block/budding_glow_crystal"
+  }
+}

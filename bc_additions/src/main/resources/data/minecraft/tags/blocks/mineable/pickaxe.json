@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "bc_additions:budding_glow_crystal",
+    "bc_additions:small_glow_bud",
+    "bc_additions:medium_glow_bud",
+    "bc_additions:large_glow_bud",
+    "bc_additions:glow_cluster"
+  ]
+}

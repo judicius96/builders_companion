@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "bc_additions:block/warding_effigy" },
+    "facing=east": { "model": "bc_additions:block/warding_effigy", "y": 90 },
+    "facing=south": { "model": "bc_additions:block/warding_effigy", "y": 180 },
+    "facing=west": { "model": "bc_additions:block/warding_effigy", "y": 270 }
+  }
+}

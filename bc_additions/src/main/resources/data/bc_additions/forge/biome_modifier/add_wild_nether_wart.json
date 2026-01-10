@@ -1,0 +1,8 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_nether",
+  "features": [
+    "bc_additions:wild_nether_wart_patch"
+  ],
+  "step": "vegetal_decoration"
+}

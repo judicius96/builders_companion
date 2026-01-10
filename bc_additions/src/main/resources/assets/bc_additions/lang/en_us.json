@@ -1,3 +1,17 @@
 {
-  "block.bc_additions.budding_rose_quartz": "Budding Rose Quartz"
+  "block.bc_additions.budding_rose_quartz": "Budding Rose Quartz",
+  "item.bc_additions.token_of_sol": "Token of Sol",
+  "tooltip.bc_additions.token_of_sol.title": "Blessed by the open sun",
+  "tooltip.bc_additions.token_of_sol.desc1": "Use on Hoglins or Piglins to prevent zombification",
+  "tooltip.bc_additions.token_of_sol.desc2": "Must be used under the open sky",
+  "tooltip.bc_additions.hold_shift": "Hold SHIFT for details",
+  "block.bc_additions.glow_crystal_block": "Glow Crystal Block",
+  "item.bc_additions.glow_shard": "Glow Shard",
+  "block.bc_additions.budding_glow_crystal": "Budding Glow Crystal",
+  "block.bc_additions.glow_cluster": "Glow Cluster",
+  "block.bc_additions.small_glow_bud": "Small Glow Bud",
+  "block.bc_additions.medium_glow_bud": "Medium Glow Bud",
+  "block.bc_additions.large_glow_bud": "Large Glow Bud",
+  "block.bc_additions.warding_core": "Warding Core",
+  "block.bc_additions.warding_effigy": "Warding Effigy"
 }
