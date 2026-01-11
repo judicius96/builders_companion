@@ -2,6 +2,9 @@ package com.builderscompanion.bcadditions.config;
 
 import net.minecraftforge.common.ForgeConfigSpec;
 
+import java.util.Arrays;
+import java.util.List;
+
 public final class BCAdditionsConfig {
 
     public static final ForgeConfigSpec COMMON_SPEC;
@@ -22,6 +25,9 @@ public final class BCAdditionsConfig {
         public final ForgeConfigSpec.BooleanValue enableGlowCrystal;
         public final ForgeConfigSpec.BooleanValue enableTokenOfSol;
         public final ForgeConfigSpec.BooleanValue enableRoseQuartzGeodes;
+        public final ForgeConfigSpec.BooleanValue enableBuddingTouch;
+        public final ForgeConfigSpec.BooleanValue enableWildNetherWart;
+        public final ForgeConfigSpec.BooleanValue enableEndermanGriefing;
 
         // =========================
         // Patrol ward settings
@@ -33,6 +39,11 @@ public final class BCAdditionsConfig {
         // =========================
         public final ForgeConfigSpec.IntValue glowCrystalMaxLights;
         public final ForgeConfigSpec.IntValue glowCrystalLightsPerTick;
+
+        // =========================
+        // Budding Touch settings
+        // =========================
+        public final ForgeConfigSpec.ConfigValue<List<? extends String>> additionalBuddingBlocks;
 
         Common(ForgeConfigSpec.Builder b) {
 
@@ -50,9 +61,21 @@ public final class BCAdditionsConfig {
                     .comment("Enable Token of Sol: prevents zombification of hoglins/piglins in the overworld.")
                     .define("tokenOfSol", true);
 
+            enableWildNetherWart = b
+                    .comment("Enable Wild Nether Wart world generation.")
+                    .define("wildNetherWart", true);
+
             enableRoseQuartzGeodes = b
                     .comment("Enable Rose Quartz geodes, budding blocks, and crystal growth (requires Biomes O' Plenty).")
                     .define("roseQuartzGeodes", true);
+
+            enableBuddingTouch = b
+                    .comment("Enable Budding Touch enchantment: allows harvesting budding blocks with the enchantment.")
+                    .define("buddingTouch", true);
+
+            enableEndermanGriefing = b
+                    .comment("Enable Enderman griefing (Endermen picking up/placing blocks).")
+                    .define("endermanGriefing", true);
 
             b.pop();
 
@@ -70,6 +93,17 @@ public final class BCAdditionsConfig {
             glowCrystalLightsPerTick = b
                     .comment("How many minecraft:light blocks a Glow Crystal can place per server tick cycle.")
                     .defineInRange("lightsPerTick", 25, 0, 2000);
+            b.pop();
+
+            b.push("budding_touch");
+            additionalBuddingBlocks = b
+                    .comment("Additional block IDs that Budding Touch should work on.",
+                            "Budding Touch automatically works on blocks with 'budding' in their name.",
+                            "Add entries here for blocks that don't follow that naming convention.",
+                            "Format: 'modid:block_name' (e.g., 'somemod:special_crystal_block')")
+                    .defineList("additionalBlocks",
+                            Arrays.asList(),
+                            obj -> obj instanceof String);
             b.pop();
         }
     }

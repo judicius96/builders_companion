@@ -3,6 +3,7 @@ package com.builderscompanion.bcadditions.registry;
 import com.builderscompanion.bcadditions.BCAdditions;
 import com.builderscompanion.bcadditions.config.BCAdditionsConfig;
 import com.builderscompanion.additions.item.TokenOfSolItem;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
@@ -24,19 +25,14 @@ public final class BCAdditionsItems {
     private static final boolean CONSUME_ON_USE = true;
 
     public static final RegistryObject<Item> TOKEN_OF_SOL = ITEMS.register("token_of_sol",
-            () -> BCAdditionsConfig.COMMON.enableTokenOfSol.get()
-                    ? new TokenOfSolItem(
+            () -> new TokenOfSolItem(
                     new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON),
                     REQUIRE_SUNLIGHT,
                     CONSUME_ON_USE
             )
-                    : new Item(new Item.Properties())
     );
 
     public static final RegistryObject<Item> ILLAGER_HUMERUS = ITEMS.register("illager_humerus",
-            () -> new Item(new Item.Properties()));
-
-    public static final RegistryObject<Item> ILLAGER_SKULL = ITEMS.register("illager_skull",
             () -> new Item(new Item.Properties()));
 
     // Optional: add to a creative tab (adjust tab to your pack’s preference)
@@ -50,7 +46,7 @@ public final class BCAdditionsItems {
             }
 
             e.accept(ILLAGER_HUMERUS.get());
-            e.accept(ILLAGER_SKULL.get());
+
         }
     }
 

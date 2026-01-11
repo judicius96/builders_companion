@@ -4,6 +4,7 @@ import com.builderscompanion.bcadditions.BCAdditions;
 import com.builderscompanion.bcadditions.block.BuddingGlowCrystalBlock;
 import com.builderscompanion.bcadditions.block.GlowCrystalBlock;
 import com.builderscompanion.bcadditions.block.BuddingRoseQuartzBlock;
+import com.builderscompanion.bcadditions.block.IllagerSkullBlock;
 import com.builderscompanion.bcadditions.block.WardingCoreBlock;
 import com.builderscompanion.bcadditions.block.WardingEffigyBlock;
 import net.minecraft.world.item.BlockItem;
@@ -11,6 +12,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.AmethystClusterBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SkullBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -37,7 +39,7 @@ public final class BCAdditionsBlocks {
 
     // Projector / utility block (stacking 1–4 + projected lighting via BE)
     public static final RegistryObject<Block> GLOW_CRYSTAL_BLOCK = register(
-            "glow_crystal",
+            "glow_crystal_block",
             () -> new GlowCrystalBlock(
                     BlockBehaviour.Properties.of()
                             .mapColor(MapColor.COLOR_LIGHT_BLUE)
@@ -122,16 +124,6 @@ public final class BCAdditionsBlocks {
             () -> new com.builderscompanion.bcadditions.item.GlowShardItem(new Item.Properties())
     );
 
-    // building block
-    public static final RegistryObject<Block> GLOW_CRYSTAL_STORAGE_BLOCK = register(
-            "glow_crystal_block",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_YELLOW) // pick what you want; purely map color
-                    .strength(1.5F)
-                    .sound(SoundType.AMETHYST)
-                    .requiresCorrectToolForDrops()
-            )
-    );
 
     private static RegistryObject<Block> registerBlockOnly(String id, Supplier<Block> blockSupplier) {
         return BLOCKS.register(id, blockSupplier);
@@ -184,6 +176,16 @@ public final class BCAdditionsBlocks {
             )
     );
 
+    public static final RegistryObject<Block> ILLAGER_SKULL = register(
+            "illager_skull",
+            () -> new IllagerSkullBlock(
+                    BlockBehaviour.Properties.of()
+                            .strength(1.0F)
+                            .sound(SoundType.BONE_BLOCK)
+                            .noOcclusion()
+            )
+    );
+
     private static RegistryObject<Block> register(String id, Supplier<Block> blockSupplier) {
         RegistryObject<Block> reg = BLOCKS.register(id, blockSupplier);
         ITEMS.register(id, () -> new BlockItem(reg.get(), new Item.Properties()));
@@ -197,7 +199,23 @@ public final class BCAdditionsBlocks {
             if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
                 e.accept(WARDING_CORE.get().asItem());
                 e.accept(WARDING_EFFIGY.get().asItem());
-                e.accept(GLOW_CRYSTAL_BLOCK.get().asItem());
+
+            }
+            if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+                e.accept(GLOW_SHARD.get());
+                e.accept(ILLAGER_SKULL.get().asItem());
+            }
+            if (e.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
+                e.accept(SMALL_GLOW_BUD.get());
+                e.accept(MEDIUM_GLOW_BUD.get());
+                e.accept(LARGE_GLOW_BUD.get());
+                e.accept(GLOW_CLUSTER.get());
+                e.accept(GLOW_CRYSTAL_BLOCK.get());
+                e.accept(BUDDING_GLOW_CRYSTAL.get());
+                e.accept(BUDDING_ROSE_QUARTZ.get());
+            }
+            if (e.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
+                e.accept(GLOW_CRYSTAL_BLOCK.get());
             }
         }
     }

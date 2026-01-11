@@ -1,17 +1,30 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "SGS",
-    "GQG",
-    "SGS"
-  ],
-  "key": {
-    "G": { "item": "minecraft:gold_ingot" },
-    "S": { "item": "minecraft:glowstone_dust" },
-    "Q": { "item": "minecraft:quartz" }
-  },
-  "result": {
-    "item": "bc_additions:token_of_sol",
-    "count": 1
-  }
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "bc_additions:config_enabled",
+          "key": "tokenOfSol"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "pattern": [
+          "SGS",
+          "GQG",
+          "SGS"
+        ],
+        "key": {
+          "G": { "item": "minecraft:gold_ingot" },
+          "S": { "item": "minecraft:glowstone_dust" },
+          "Q": { "item": "minecraft:quartz" }
+        },
+        "result": {
+          "item": "bc_additions:token_of_sol",
+          "count": 1
+        }
+      }
+    }
+  ]
 }

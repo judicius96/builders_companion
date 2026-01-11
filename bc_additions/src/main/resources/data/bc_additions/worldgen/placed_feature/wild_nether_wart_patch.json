@@ -1,7 +1,7 @@
 {
   "feature": "bc_additions:wild_nether_wart_patch",
   "placement": [
-    { "type": "minecraft:rarity_filter", "chance": 28 },
+    { "type": "minecraft:rarity_filter", "chance": 12 },
     { "type": "minecraft:in_square" },
     {
       "type": "minecraft:height_range",

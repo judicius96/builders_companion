@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_nether",
+  "features": "bc_additions:wild_nether_wart_patch",
+  "step": "vegetal_decoration",
+  "conditions": [
+    {
+      "type": "bc_additions:config_enabled",
+      "key": "wild_nether_wart"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 package com.builderscompanion.bcadditions;
 
+import com.builderscompanion.bcadditions.registry.BCAdditionsRecipes;
 import com.mojang.logging.LogUtils;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;
@@ -34,7 +35,9 @@ public class BCAdditions {
         com.builderscompanion.bcadditions.registry.BCAdditionsBlocks.ITEMS.register(modEventBus);
         com.builderscompanion.bcadditions.registry.BCAdditionsItems.ITEMS.register(modEventBus);
         com.builderscompanion.bcadditions.registry.BCAdditionsBlockEntities.BLOCK_ENTITIES.register(modEventBus);
-        com.builderscompanion.bcadditions.enchantment.ModEnchantments.ENCHANTMENTS.register(modEventBus);
+        com.builderscompanion.bcadditions.registry.BCAdditionsEnchantments.register(modEventBus);
+        BCAdditionsRecipes.register(modEventBus);
+
 
         // Config + setup
         ModLoadingContext.get().registerConfig(

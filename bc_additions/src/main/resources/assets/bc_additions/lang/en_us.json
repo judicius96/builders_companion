@@ -5,7 +5,8 @@
   "tooltip.bc_additions.token_of_sol.desc1": "Use on Hoglins or Piglins to prevent zombification",
   "tooltip.bc_additions.token_of_sol.desc2": "Must be used under the open sky",
   "tooltip.bc_additions.hold_shift": "Hold SHIFT for details",
-  "block.bc_additions.glow_crystal_block": "Glow Crystal Block",
+  "message.bc_additions.token_of_sol_applied": "%s has been blessed with sun protection.",
+  "block.bc_additions.glow_crystal_block": "Block of Glow Crystal",
   "item.bc_additions.glow_shard": "Glow Shard",
   "block.bc_additions.budding_glow_crystal": "Budding Glow Crystal",
   "block.bc_additions.glow_cluster": "Glow Cluster",
@@ -13,5 +14,8 @@
   "block.bc_additions.medium_glow_bud": "Medium Glow Bud",
   "block.bc_additions.large_glow_bud": "Large Glow Bud",
   "block.bc_additions.warding_core": "Warding Core",
-  "block.bc_additions.warding_effigy": "Warding Effigy"
+  "block.bc_additions.warding_effigy": "Warding Effigy",
+  "block.bc_additions.illager_skull": "Illager Skull",
+  "enchantment.bc_additions.budding_touch": "Budding Touch",
+  "item.bc_additions.illager_humerus": "Illager Humerus Bone"
 }

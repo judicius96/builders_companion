@@ -6,13 +6,12 @@ license="MIT"
 modId="bc_additions"
 version="1.0.0"
 displayName="Builders Companion: Additions"
-description='''
-Adds small stand alone changes that don't fit elsewhere and will grow.
-Currently adds: Rose Quartz Geode for Biomes O' Plenty.
-'''
+description='''A collection of small utility and QoL modifications that don't warrant a mod of their own.'''
 logoFile="logo.png"
 credits="Part of the Builders Companion mod suite"
 authors="Judicius"
+[[mods.bc_additions.mixins]]
+config="bc_additions.mixins.json"
 
 [[dependencies.bc_additions]]
 modId="forge"

@@ -1,0 +1,58 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "bc_additions:block/pillager_skeleton"
+	},
+	"elements": [
+		{
+			"name": "Skull",
+			"from": [4, 0, 4],
+			"to": [12, 8, 12],
+			"rotation": {"angle": 0, "axis": "x", "origin": [6, 0, 6]},
+			"faces": {
+				"north": {"uv": [1.75, 2, 4.25, 4.5], "texture": "#0"},
+				"east": {"uv": [0, 2.25, 2.25, 4.5], "texture": "#0"},
+				"south": {"uv": [6, 2, 8, 4.5], "texture": "#0"},
+				"west": {"uv": [4, 2.5, 6, 4.5], "texture": "#0"},
+				"up": {"uv": [2, 0, 4, 2.25], "texture": "#0"},
+				"down": {"uv": [4, 0, 6, 2], "texture": "#0"}
+			}
+		}
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"translation": [0, 7.75, 0]
+		},
+		"thirdperson_lefthand": {
+			"translation": [0, 7.5, 0]
+		},
+		"firstperson_righthand": {
+			"translation": [0, 0, -5]
+		},
+		"firstperson_lefthand": {
+			"translation": [0, 0, -3.75]
+		},
+		"ground": {
+			"translation": [0, 4.75, 0]
+		},
+		"gui": {
+			"rotation": [0, -180, 0],
+			"translation": [0, 6, 0],
+			"scale": [1.5, 1.5, 1.5]
+		},
+		"head": {
+			"translation": [1, 23.25, 5.25],
+			"scale": [3.71, 3.82, 3.98]
+		},
+		"fixed": {
+			"translation": [-0.5, 13.25, 0],
+			"scale": [2.12, 2.12, 2.12]
+		},
+		"on_shelf": {
+			"rotation": [-1, -180, 0],
+			"translation": [0, 2, -1.5],
+			"scale": [1.9, 1.9, 1.9]
+		}
+	}
+}

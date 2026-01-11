@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "bc_additions:block/illager_skull" },
+    "facing=east": { "model": "bc_additions:block/illager_skull", "y": 90 },
+    "facing=south": { "model": "bc_additions:block/illager_skull", "y": 180 },
+    "facing=west": { "model": "bc_additions:block/illager_skull", "y": 270 }
+  }
+}
