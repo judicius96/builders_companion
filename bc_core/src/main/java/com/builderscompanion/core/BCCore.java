@@ -22,7 +22,10 @@ public class BCCore {
 
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
 
-        // Register deferred registers
+        // ← CRITICAL: Pre-register the full ID space FIRST
+        TintedLiquidsRegistry.registerAllTypeIds();
+
+        // THEN register deferred registers to the event bus
         TintedLiquidsItems.ITEMS.register(modBus);
         TintedLiquidsRegistry.FLUID_TYPES.register(modBus);
         TintedLiquidsRegistry.FLUIDS.register(modBus);
@@ -33,7 +36,7 @@ public class BCCore {
         modBus.addListener(this::commonSetup);
         modBus.addListener(this::onLoadComplete);
 
-        // Fluid Registry
+        // Client-only fluid rendering
         if (FMLEnvironment.dist == Dist.CLIENT) {
             modBus.addListener(FluidRenderSetup::clientSetup);
         }

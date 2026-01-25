@@ -17,7 +17,7 @@ import java.util.List;
 
 @Mod(BCDyedWaters.MODID)
 public class BCDyedWaters {
-    public static final String MODID = "dyed_waters";
+    public static final String MODID = "bc_dyed_waters";
 
     public BCDyedWaters() {
         BCLogger.info("Dyed Waters initializing...");

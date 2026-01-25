@@ -16,7 +16,7 @@ import java.util.List;
 
 @Mod(BCBiomeWaters.MODID)
 public class BCBiomeWaters {
-    public static final String MODID = "biome_waters";
+    public static final String MODID = "bc_biome_waters";
 
     public BCBiomeWaters() {
         BCLogger.info("Biome Waters initializing...");
