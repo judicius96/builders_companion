@@ -1,7 +1,10 @@
 package com.builderscompanion.bcadditions;
 
 import com.builderscompanion.bcadditions.registry.BCAdditionsRecipes;
+import com.builderscompanion.bcadditions.registry.BCAdditionsTags;
+import com.builderscompanion.bcadditions.soul.recipe.ModRecipeSerializers;
 import com.mojang.logging.LogUtils;
+import net.minecraft.tags.TagKey;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
@@ -23,6 +26,7 @@ import org.slf4j.Logger;
  */
 @Mod(BCAdditions.MODID)
 public class BCAdditions {
+    TagKey<?> unused = BCAdditionsTags.EntityTypes.TETHERED_SPIRIT_SOURCES;
 
     public static final String MODID = "bc_additions";
     public static final Logger LOGGER = LogUtils.getLogger();
@@ -37,6 +41,9 @@ public class BCAdditions {
         com.builderscompanion.bcadditions.registry.BCAdditionsBlockEntities.BLOCK_ENTITIES.register(modEventBus);
         com.builderscompanion.bcadditions.registry.BCAdditionsEnchantments.register(modEventBus);
         BCAdditionsRecipes.register(modEventBus);
+        com.builderscompanion.bcadditions.registry.BCAdditionsEntities.ENTITY_TYPES.register(modEventBus);
+        com.builderscompanion.bcadditions.registry.BCAdditionsLootModifiers.register(modEventBus);
+        ModRecipeSerializers.register(modEventBus);
 
 
         // Config + setup

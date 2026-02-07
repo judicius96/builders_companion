@@ -57,6 +57,9 @@ public class TintedLiquidsRegistry {
     private static final Map<Integer, RegistryObject<ForgeFlowingFluid>> flowingFluidRegistry = new HashMap<>();
     private static final Map<Integer, RegistryObject<LiquidBlock>> liquidBlockRegistry = new HashMap<>();
 
+    // Store colors that providers will set
+    private static final Map<Integer, Integer> colorOverrides = new HashMap<>();
+
     /* -------------------------------------------------------------------------
      * Public Lookup Arrays
      * ------------------------------------------------------------------------- */
@@ -108,7 +111,7 @@ public class TintedLiquidsRegistry {
     }
 
     /* -------------------------------------------------------------------------
-     * Pre-Registration Full ID Space)
+     * Pre-Registration with Provider Color Support
      * ------------------------------------------------------------------------- */
 
     /**
@@ -116,37 +119,38 @@ public class TintedLiquidsRegistry {
      * This prevents "Registry Object not present" crashes.
      *
      * Biome range: 0 to BIOME_TINT_CAP-1 (includes headroom)
-     * Dye range: DYE_START to DYE_END_EXCLUSIVE-1
+     * Dye range: DYE_START to 243 (actual usage, not full capacity)
      */
     public static void registerAllTypeIds() {
         BCLogger.info("Pre-registering tinted water ID ranges...");
 
         // Pre-register FULL biome capacity (including headroom slots)
         for (int typeId = 0; typeId < TintedIdRanges.BIOME_TINT_CAP; typeId++) {
-            registerSingleType(typeId, 0x3F76E4); // Default blue water
+            registerSingleType(typeId);
         }
         BCLogger.info("  Pre-registered biome range: 0-{}", TintedIdRanges.BIOME_TINT_CAP - 1);
 
-        // Pre-register FULL dye capacity
-        for (int typeId = TintedIdRanges.DYE_START; typeId < TintedIdRanges.DYE_END_EXCLUSIVE; typeId++) {
-            registerSingleType(typeId, 0x3F76E4); // Default blue water
+        // Pre-register dye range (only up to 243, not full capacity to avoid extra fluids)
+        for (int typeId = TintedIdRanges.DYE_START; typeId <= 243; typeId++) {
+            registerSingleType(typeId);
         }
-        BCLogger.info("  Pre-registered dye range: {}-{}", TintedIdRanges.DYE_START, TintedIdRanges.DYE_END_EXCLUSIVE - 1);
+        BCLogger.info("  Pre-registered dye range: {}-243", TintedIdRanges.DYE_START);
 
         BCLogger.info("Pre-registration complete. {} total type IDs registered.", fluidTypeRegistry.size());
     }
 
     /**
      * Register a single type ID with default properties.
-     * Colors/names are looked up at runtime from the provider registry.
+     * Colors are looked up from colorOverrides map (set by providers).
      */
-    private static void registerSingleType(int typeId, int defaultRgb) {
+    private static void registerSingleType(int typeId) {
         // Skip if already registered
         if (fluidTypeRegistry.containsKey(typeId)) {
             return;
         }
 
         final String idSuffix = String.format("%03d", typeId);
+        final int defaultRgb = 0x3F76E4; // Fallback blue
 
         /* ---------------- FluidType ---------------- */
         RegistryObject<FluidType> fluidType = FLUID_TYPES.register(
@@ -196,10 +200,9 @@ public class TintedLiquidsRegistry {
 
                             @Override
                             public int getTintColor() {
-                                // Runtime lookup from provider registry
-                                int rgb = TintedLiquidProviderRegistry.getRgbColor(typeId);
-                                if (rgb == -1) rgb = defaultRgb; // Fallback to default blue
-                                return -1;
+                                // Use color override if set by provider, otherwise default
+                                int rgb = colorOverrides.getOrDefault(typeId, defaultRgb);
+                                return 0xFF000000 | rgb;
                             }
                         });
                     }
@@ -257,7 +260,7 @@ public class TintedLiquidsRegistry {
     }
 
     /* -------------------------------------------------------------------------
-     * Legacy Registration (DEPRECATED - kept for compatibility)
+     * Provider Registration
      * ------------------------------------------------------------------------- */
 
     public static class ColorRegistration {
@@ -273,16 +276,17 @@ public class TintedLiquidsRegistry {
     }
 
     /**
-     * @deprecated This method is kept for backward compatibility only.
-     * The new system pre-registers all IDs via registerAllTypeIds().
-     * This method is now a no-op and will be removed in a future version.
+     * Providers call this to register their colors.
+     * Now stores colors in the map instead of registering fluids directly.
      */
-    @Deprecated
     public static void registerColors(List<ColorRegistration> colors) {
-        BCLogger.warn("registerColors() called but is deprecated!");
-        BCLogger.warn("All IDs are now pre-registered via registerAllTypeIds().");
-        BCLogger.warn("Colors/names are provided at runtime via TintedLiquidProviderRegistry.");
-        BCLogger.info("Ignoring {} color registrations (already handled by pre-registration).", colors.size());
+        BCLogger.info("Storing {} color overrides from provider...", colors.size());
+
+        for (ColorRegistration entry : colors) {
+            colorOverrides.put(entry.typeId, entry.rgb);
+        }
+
+        BCLogger.info("Color overrides stored for {} fluids.", colors.size());
     }
 
     /* -------------------------------------------------------------------------

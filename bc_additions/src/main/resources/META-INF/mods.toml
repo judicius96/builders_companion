@@ -4,14 +4,10 @@ license="MIT"
 
 [[mods]]
 modId="bc_additions"
-version="1.0.0"
-displayName="Builders Companion: Additions"
-description='''A collection of small utility and QoL modifications that don't warrant a mod of their own.'''
-logoFile="logo.png"
-credits="Part of the Builders Companion mod suite"
+version="1.20.1-1.1.0"
+displayName="Builders Companion Additions"
+description='''A collection of small utility and QoL modifications that don't warrant a seperate mod of their own.'''
 authors="Judicius"
-[[mods.bc_additions.mixins]]
-config="bc_additions.mixins.json"
 
 [[dependencies.bc_additions]]
 modId="forge"
@@ -23,7 +19,7 @@ side="BOTH"
 [[dependencies.bc_additions]]
 modId="minecraft"
 mandatory=true
-versionRange="[1.20.1]"
+versionRange="[1.20.1,1.21)"
 ordering="NONE"
 side="BOTH"
 

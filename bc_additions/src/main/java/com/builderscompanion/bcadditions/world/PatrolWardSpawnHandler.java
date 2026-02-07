@@ -1,4 +1,4 @@
-package com.builderscompanion.additions.world;
+package com.builderscompanion.bcadditions.world;
 
 import com.builderscompanion.bcadditions.BCAdditions;
 import com.builderscompanion.bcadditions.config.BCAdditionsConfig;

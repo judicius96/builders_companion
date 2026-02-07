@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ELE",
+    "EGE",
+    "EEE"
+  ],
+  "key": {
+    "E": { "item": "bc_additions:ectoplasm" },
+    "L": { "item": "minecraft:lapis_block" },
+    "G": { "item": "minecraft:gold_block" }
+  },
+  "result": {
+    "item": "bc_additions:spectralingot",
+    "count": 9
+  }
+}

@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "bcadditions:warding_core",
-    "bcadditions:warding_effigy"
+    "bc_additions:warding_core",
+    "bc_additions:warding_effigy"
   ]
 }

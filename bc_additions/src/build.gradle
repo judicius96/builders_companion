@@ -1,57 +1,58 @@
-apply plugin: 'org.spongepowered.mixin'
+// bc_additions subproject build configuration
 
 minecraft {
-    mappings channel: 'official', version: '1.20.1'
-    copyIdeResources = true
-
     runs {
-        client {
-            workingDirectory project.file('run')
-            property 'forge.logging.console.level', 'debug'
-            property 'mixin.env.remapRefMap', 'true'
-            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
-            arg "-mixin.config=bc_additions.mixins.json"
-
+        configureEach {
             mods {
                 bc_additions {
                     source sourceSets.main
                 }
             }
+        }
+
+        client {
+            workingDirectory project.file('run')
+            property 'forge.enabledGameTestNamespaces', 'bc_additions'
         }
 
         server {
             workingDirectory project.file('run')
-            property 'forge.logging.console.level', 'debug'
-            property 'mixin.env.remapRefMap', 'true'
-            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
-            arg "-mixin.config=bc_additions.mixins.json"
+            property 'forge.enabledGameTestNamespaces', 'bc_additions'
+        }
 
-            mods {
-                bc_additions {
-                    source sourceSets.main
-                }
-            }
+        data {
+            args '--mod', 'bc_additions', '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
         }
     }
 }
 
-mixin {
-    add sourceSets.main, "bc_additions.refmap.json"
+repositories {
+    mavenCentral()
+    maven {
+        url "https://cursemaven.com/"
+        content { includeGroup "curse.maven" }
+    }
 }
 
 dependencies {
-    minecraft 'net.minecraftforge:forge:1.20.1-47.3.10'
-    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
-
-    compileOnly fg.deobf("curse.maven:biomes-o-plenty-220318:6364065")
-    runtimeOnly fg.deobf("curse.maven:biomes-o-plenty-220318:6364065")
-
+    // Add any bc_additions specific dependencies here if needed
 }
 
-jar {
-    manifest {
-        attributes([
-                "MixinConfigs": "bc_additions.mixins.json"
-        ])
+tasks.named('processResources', ProcessResources).configure {
+    var replaceProperties = [
+            minecraft_version: minecraft_version, minecraft_version_range: minecraft_version_range,
+            forge_version: forge_version, forge_version_range: forge_version_range,
+            loader_version_range: loader_version_range,
+            mod_id: 'bc_additions',
+            mod_name: 'Builders Companion: Additions',
+            mod_license: mod_license,
+            mod_version: '1.20.1-1.1.0',
+            mod_authors: mod_authors,
+            mod_description: 'Additions module for Builders Companion mod'
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties + [project: project]
     }
 }

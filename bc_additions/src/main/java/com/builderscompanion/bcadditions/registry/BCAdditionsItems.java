@@ -2,8 +2,13 @@ package com.builderscompanion.bcadditions.registry;
 
 import com.builderscompanion.bcadditions.BCAdditions;
 import com.builderscompanion.bcadditions.config.BCAdditionsConfig;
-import com.builderscompanion.additions.item.TokenOfSolItem;
-import net.minecraft.world.item.BlockItem;
+import com.builderscompanion.bcadditions.item.TokenOfSolItem;
+import com.builderscompanion.bcadditions.item.EctoplasmItem;
+import com.builderscompanion.bcadditions.item.LotusSeedItem;
+import com.builderscompanion.bcadditions.item.SpectralAnchorItem;
+import com.builderscompanion.bcadditions.item.SpectralIngotItem;
+import com.builderscompanion.bcadditions.item.SpectralSwordItem;
+import com.builderscompanion.bcadditions.item.LotusBlossomItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
@@ -32,21 +37,89 @@ public final class BCAdditionsItems {
             )
     );
 
+    public static final RegistryObject<Item> LOTUSBLOSSOM =
+            ITEMS.register("lotusblossom",
+                    () -> new LotusBlossomItem(
+                            new Item.Properties()
+                                    .stacksTo(16)
+                                    .rarity(Rarity.UNCOMMON)
+                                    .food(BCAdditionsFoods.LOTUS_BLOSSOM)
+                    )
+            );
+
+    public static final RegistryObject<Item> ECTOPLASM =
+            ITEMS.register("ectoplasm",
+                    () -> new EctoplasmItem(
+                            new Item.Properties()
+                                .stacksTo(16)
+                                .rarity(Rarity.RARE)
+                    )
+            );
+
+    public static final RegistryObject<Item> LOTUSSEEDS =
+            ITEMS.register("lotusseeds",
+                    () -> new LotusSeedItem(
+                            new Item.Properties()
+                                    .stacksTo(64)
+                                    .rarity(Rarity.EPIC)
+                            , () -> BCAdditionsBlocks.LOTUS.get().defaultBlockState()));
+
+
     public static final RegistryObject<Item> ILLAGER_HUMERUS = ITEMS.register("illager_humerus",
             () -> new Item(new Item.Properties()));
+
+    public static final RegistryObject<Item> SPECTRALINGOT =
+            ITEMS.register("spectralingot", () -> new SpectralIngotItem(new Item.Properties()));
+
+    public static final RegistryObject<Item> SPECTRALANCHOR =
+            ITEMS.register("spectralanchor",
+                    () -> new SpectralAnchorItem(
+                            new Item.Properties()
+                                    .stacksTo(1)
+                                    .rarity(Rarity.UNCOMMON)
+                    )
+            );
+
+    public static final RegistryObject<Item> SPECTRALSWORD =
+            ITEMS.register("spectralsword",
+                    () -> new SpectralSwordItem(
+                            ToolTiers.SPECTRAL,
+                            3,
+                            -2.1f,
+                            new Item.Properties()
+                                    .stacksTo(1)
+                                    .rarity(Rarity.RARE)
+                    )
+            );
+
+
 
     // Optional: add to a creative tab (adjust tab to your pack’s preference)
     @SubscribeEvent
     public static void onBuildCreativeTab(BuildCreativeModeTabContentsEvent e) {
+
+        // Tools & Utilities: utility/special items
         if (e.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
 
-            // Only show the token if enabled (so we don't display the placeholder item)
             if (BCAdditionsConfig.COMMON.enableTokenOfSol.get()) {
                 e.accept(TOKEN_OF_SOL.get());
             }
 
-            e.accept(ILLAGER_HUMERUS.get());
+            e.accept(SPECTRALANCHOR.get());
+        }
 
+        // Ingredients: crafting materials
+        if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            e.accept(ECTOPLASM.get());
+            e.accept(SPECTRALINGOT.get());
+            e.accept(ILLAGER_HUMERUS.get());
+            e.accept(LOTUSSEEDS.get());
+            e.accept(LOTUSBLOSSOM.get());
+        }
+
+        // Combat: weapons
+        if (e.getTabKey() == CreativeModeTabs.COMBAT) {
+            e.accept(SPECTRALSWORD.get());
         }
     }
 

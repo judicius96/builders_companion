@@ -1,7 +1,7 @@
 {
   "block.bc_additions.budding_rose_quartz": "Budding Rose Quartz",
   "item.bc_additions.token_of_sol": "Token of Sol",
-  "tooltip.bc_additions.token_of_sol.title": "Blessed by the open sun",
+  "tooltip.bc_additions.token_of_sol.title": "Blessed by the Bright Sun",
   "tooltip.bc_additions.token_of_sol.desc1": "Use on Hoglins or Piglins to prevent zombification",
   "tooltip.bc_additions.token_of_sol.desc2": "Must be used under the open sky",
   "tooltip.bc_additions.hold_shift": "Hold SHIFT for details",
@@ -16,6 +16,17 @@
   "block.bc_additions.warding_core": "Warding Core",
   "block.bc_additions.warding_effigy": "Warding Effigy",
   "block.bc_additions.illager_skull": "Illager Skull",
+  "block.bc_additions.lotus": "Lotus",
   "enchantment.bc_additions.budding_touch": "Budding Touch",
-  "item.bc_additions.illager_humerus": "Illager Humerus Bone"
+  "item.bc_additions.illager_humerus": "Illager Humerus Bone",
+  "item.bc_additions.spectralingot": "Spectral Ingot",
+  "item.bc_additions.spectralsword": "Spectral Sword",
+  "item.bc_additions.spectralanchor": "Spectral Anchor",
+  "item.bc_additions.lotusseeds": "Lotus Seeds",
+  "item.bc_additions.lotusblossom": "Lotus Blossom",
+  "item.bc_additions.ectoplasm": "Ectoplasm",
+  "enchantment.bc_additions.origin_harvest": "Origin Harvest",
+  "enchantment.bc_additions.origin_harvest.desc": "Chance to capture a mob's origin as a spawn egg",
+  "entity.bc_additions.tethered_spirit": "Tethered Spirit",
+  "entity.bc_additions.untethered_spirit": "Un-Tethered Spirit"
 }

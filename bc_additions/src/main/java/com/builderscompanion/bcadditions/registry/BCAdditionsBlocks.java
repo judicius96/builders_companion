@@ -124,7 +124,6 @@ public final class BCAdditionsBlocks {
             () -> new com.builderscompanion.bcadditions.item.GlowShardItem(new Item.Properties())
     );
 
-
     private static RegistryObject<Block> registerBlockOnly(String id, Supplier<Block> blockSupplier) {
         return BLOCKS.register(id, blockSupplier);
     }
@@ -140,7 +139,6 @@ public final class BCAdditionsBlocks {
                             .lightLevel(s -> 6) // optional
             )
     );
-
 
     // ===== Rose Quartz =====
 
@@ -186,6 +184,19 @@ public final class BCAdditionsBlocks {
             )
     );
 
+    // ===== Lotus =====
+
+    public static final RegistryObject<Block> LOTUS = registerBlockOnly(
+            "lotus",
+            () -> new com.builderscompanion.bcadditions.block.LotusBlock(
+                    BlockBehaviour.Properties.of()
+                            .noCollission()
+                            .randomTicks()
+                            .instabreak()
+                            .sound(SoundType.CROP)
+            )
+    );
+
     private static RegistryObject<Block> register(String id, Supplier<Block> blockSupplier) {
         RegistryObject<Block> reg = BLOCKS.register(id, blockSupplier);
         ITEMS.register(id, () -> new BlockItem(reg.get(), new Item.Properties()));
@@ -199,7 +210,6 @@ public final class BCAdditionsBlocks {
             if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
                 e.accept(WARDING_CORE.get().asItem());
                 e.accept(WARDING_EFFIGY.get().asItem());
-
             }
             if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) {
                 e.accept(GLOW_SHARD.get());

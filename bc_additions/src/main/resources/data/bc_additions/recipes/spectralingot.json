@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "bc_additions:ectoplasm" },
+    { "item": "minecraft:gold_ingot" },
+    { "item": "minecraft:lapis_lazuli" }
+  ],
+  "result": {
+    "item": "bc_additions:spectralingot",
+    "count": 1
+  }
+}

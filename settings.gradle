@@ -15,7 +15,6 @@ plugins {
 rootProject.name = 'builders_companion'
 
 include 'bc_core'
-include 'bc_dimensions'
 include 'bc_biome_waters'
 include 'bc_additions'
 include 'bc_dyed_waters'

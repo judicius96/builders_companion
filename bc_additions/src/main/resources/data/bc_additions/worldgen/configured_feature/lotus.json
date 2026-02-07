@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:random_patch",
+  "config": {
+    "tries": 3,
+    "xz_spread": 2,
+    "y_spread": 1,
+    "feature": "bc_additions:lotus_block"
+  }
+}

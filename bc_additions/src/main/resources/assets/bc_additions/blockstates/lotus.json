@@ -1,0 +1,8 @@
+{
+    "variants": {
+        "age=0": { "model": "bc_additions:block/lotus_0" },
+        "age=1": { "model": "bc_additions:block/lotus_1"},
+        "age=2": { "model": "bc_additions:block/lotus_2"},
+        "age=3": { "model": "bc_additions:block/lotus_3"}
+    }
+}
