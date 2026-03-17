@@ -28,6 +28,7 @@ public final class BCAdditionsConfig {
         public final ForgeConfigSpec.BooleanValue enableBuddingTouch;
         public final ForgeConfigSpec.BooleanValue enableWildNetherWart;
         public final ForgeConfigSpec.BooleanValue enableEndermanGriefing;
+        public final ForgeConfigSpec.BooleanValue enableTokenOfLuna;
 
         // NEW: Ectoplasm / Specter system
         public final ForgeConfigSpec.BooleanValue enableEctoplasmModule;
@@ -91,6 +92,10 @@ public final class BCAdditionsConfig {
             enableTokenOfSol = b
                     .comment("Enable Token of Sol: prevents zombification of hoglins/piglins in the overworld.")
                     .define("tokenOfSol", true);
+
+            enableTokenOfLuna = b
+                    .comment("Enable Token of Luna: prevents baby animals from groing up.")
+                    .define("tokenOfLuna", true);
 
             enableWildNetherWart = b
                     .comment("Enable Wild Nether Wart world generation.")

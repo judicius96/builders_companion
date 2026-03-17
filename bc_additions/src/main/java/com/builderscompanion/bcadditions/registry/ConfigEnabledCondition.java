@@ -29,13 +29,16 @@ public class ConfigEnabledCondition implements ICondition {
             case "tokenOfSol" ->
                     BCAdditionsConfig.COMMON.enableTokenOfSol.get();
 
+            case "tokenOfLuna" ->
+                    BCAdditionsConfig.COMMON.enableTokenOfLuna.get();
+
             case "wildNetherWart" ->
                     BCAdditionsConfig.COMMON.enableWildNetherWart.get();
 
             case "endermanGriefing" ->
                     BCAdditionsConfig.COMMON.enableEndermanGriefing.get();
 
-            case "roseQuartz" ->
+            case "roseQuartzGeodes" ->
                     BCAdditionsConfig.COMMON.enableRoseQuartzGeodes.get();
 
             // Unknown key = feature disabled (fail closed)

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "bc_additions:item/token_of_luna_new_moon"
+  }
+}

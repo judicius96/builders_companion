@@ -2,6 +2,11 @@ package com.builderscompanion.bcadditions.registry;
 
 import com.builderscompanion.bcadditions.BCAdditions;
 import com.builderscompanion.bcadditions.config.BCAdditionsConfig;
+import com.builderscompanion.bcadditions.item.SpectralAxeItem;
+import com.builderscompanion.bcadditions.item.SpectralHoeItem;
+import com.builderscompanion.bcadditions.item.SpectralShovelItem;
+import com.builderscompanion.bcadditions.item.TokenOfLunaFullMoonItem;
+import com.builderscompanion.bcadditions.item.TokenOfLunaNewMoonItem;
 import com.builderscompanion.bcadditions.item.TokenOfSolItem;
 import com.builderscompanion.bcadditions.item.EctoplasmItem;
 import com.builderscompanion.bcadditions.item.LotusSeedItem;
@@ -9,6 +14,11 @@ import com.builderscompanion.bcadditions.item.SpectralAnchorItem;
 import com.builderscompanion.bcadditions.item.SpectralIngotItem;
 import com.builderscompanion.bcadditions.item.SpectralSwordItem;
 import com.builderscompanion.bcadditions.item.LotusBlossomItem;
+import com.builderscompanion.bcadditions.item.SpectralPickaxeItem;
+import com.builderscompanion.bcadditions.item.SpectralShovelItem;
+import com.builderscompanion.bcadditions.item.SpectralAxeItem;
+import com.builderscompanion.bcadditions.item.SpectralHoeItem;
+
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
@@ -51,8 +61,8 @@ public final class BCAdditionsItems {
             ITEMS.register("ectoplasm",
                     () -> new EctoplasmItem(
                             new Item.Properties()
-                                .stacksTo(16)
-                                .rarity(Rarity.RARE)
+                                    .stacksTo(16)
+                                    .rarity(Rarity.RARE)
                     )
             );
 
@@ -92,6 +102,55 @@ public final class BCAdditionsItems {
                     )
             );
 
+    public static final RegistryObject<Item> SPECTRALPICKAXE =
+            ITEMS.register("spectralpickaxe",
+                    () -> new SpectralPickaxeItem(
+                            ToolTiers.SPECTRAL,
+                            1,
+                            -2.8f,
+                            new Item.Properties().stacksTo(1).rarity(Rarity.RARE)
+                    )
+            );
+
+    public static final RegistryObject<Item> SPECTRALSHOVEL =
+            ITEMS.register("spectralshovel",
+                    () -> new SpectralShovelItem(
+                            ToolTiers.SPECTRAL,
+                            1.5f,
+                            -3.0f,
+                            new Item.Properties().stacksTo(1).rarity(Rarity.RARE)
+                    )
+            );
+
+    public static final RegistryObject<Item> SPECTRALAXE =
+            ITEMS.register("spectralaxe",
+                    () -> new SpectralAxeItem(
+                            ToolTiers.SPECTRAL,
+                            5.0f,
+                            -3.0f,
+                            new Item.Properties().stacksTo(1).rarity(Rarity.RARE)
+                    )
+            );
+
+    public static final RegistryObject<Item> SPECTRALHOE =
+            ITEMS.register("spectralhoe",
+                    () -> new SpectralHoeItem(
+                            ToolTiers.SPECTRAL,
+                            0,
+                            -3.0f,
+                            new Item.Properties().stacksTo(1).rarity(Rarity.RARE)
+                    )
+            );
+
+    public static final RegistryObject<Item> TOKEN_OF_LUNA_NEW_MOON = ITEMS.register(
+            "token_of_luna_new_moon",
+            () -> new TokenOfLunaNewMoonItem(new Item.Properties().stacksTo(16))
+    );
+
+    public static final RegistryObject<Item> TOKEN_OF_LUNA_FULL_MOON = ITEMS.register(
+            "token_of_luna_full_moon",
+            () -> new TokenOfLunaFullMoonItem(new Item.Properties().stacksTo(16))
+    );
 
 
     // Optional: add to a creative tab (adjust tab to your pack’s preference)
@@ -103,9 +162,15 @@ public final class BCAdditionsItems {
 
             if (BCAdditionsConfig.COMMON.enableTokenOfSol.get()) {
                 e.accept(TOKEN_OF_SOL.get());
+                e.accept(TOKEN_OF_LUNA_NEW_MOON.get());
+                e.accept(TOKEN_OF_LUNA_FULL_MOON.get());
             }
 
             e.accept(SPECTRALANCHOR.get());
+            e.accept(SPECTRALPICKAXE.get());
+            e.accept(SPECTRALSHOVEL.get());
+            e.accept(SPECTRALAXE.get());
+            e.accept(SPECTRALHOE.get());
         }
 
         // Ingredients: crafting materials
@@ -123,5 +188,6 @@ public final class BCAdditionsItems {
         }
     }
 
-    private BCAdditionsItems() {}
+    private BCAdditionsItems() {
+    }
 }

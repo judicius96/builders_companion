@@ -1,0 +1,30 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "bc_additions:config_enabled",
+          "key": "tokenOfLuna"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "pattern": [
+          "IQI",
+          "QBQ",
+          "IQI"
+        ],
+        "key": {
+          "I": { "item": "minecraft:iron_ingot" },
+          "Q": { "item": "minecraft:quartz" },
+          "B": { "item": "minecraft:polished_blackstone" }
+        },
+        "result": {
+          "item": "bc_additions:token_of_luna_new_moon",
+          "count": 1
+        }
+      }
+    }
+  ]
+}

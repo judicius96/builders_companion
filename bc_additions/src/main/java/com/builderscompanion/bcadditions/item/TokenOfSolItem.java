@@ -49,7 +49,7 @@ public class TokenOfSolItem extends Item {
             List<Component> tooltip,
             TooltipFlag flag
     ) {
-        tooltip.add(Component.translatable("tooltip.bcadditions.token_of_sol.title")
+        tooltip.add(Component.translatable("tooltip.bc_additions.token_of_sol.title")
                 .withStyle(ChatFormatting.GOLD));
 
         if (Screen.hasShiftDown()) {

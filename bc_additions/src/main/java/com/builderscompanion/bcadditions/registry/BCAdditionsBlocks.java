@@ -210,10 +210,10 @@ public final class BCAdditionsBlocks {
             if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
                 e.accept(WARDING_CORE.get().asItem());
                 e.accept(WARDING_EFFIGY.get().asItem());
+                e.accept(ILLAGER_SKULL.get().asItem());
             }
             if (e.getTabKey() == CreativeModeTabs.INGREDIENTS) {
                 e.accept(GLOW_SHARD.get());
-                e.accept(ILLAGER_SKULL.get().asItem());
             }
             if (e.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
                 e.accept(SMALL_GLOW_BUD.get());

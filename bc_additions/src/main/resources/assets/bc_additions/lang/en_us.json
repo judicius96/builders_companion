@@ -21,6 +21,10 @@
   "item.bc_additions.illager_humerus": "Illager Humerus Bone",
   "item.bc_additions.spectralingot": "Spectral Ingot",
   "item.bc_additions.spectralsword": "Spectral Sword",
+  "item.bc_additions.spectralshovel": "Spectral Shovel",
+  "item.bc_additions.spectralpickaxe": "Spectral Pickaxe",
+  "item.bc_additions.spectralaxe": "Spectral Axe",
+  "item.bc_additions.spectralhoe": "Spectral Hoe",
   "item.bc_additions.spectralanchor": "Spectral Anchor",
   "item.bc_additions.lotusseeds": "Lotus Seeds",
   "item.bc_additions.lotusblossom": "Lotus Blossom",
@@ -28,5 +32,9 @@
   "enchantment.bc_additions.origin_harvest": "Origin Harvest",
   "enchantment.bc_additions.origin_harvest.desc": "Chance to capture a mob's origin as a spawn egg",
   "entity.bc_additions.tethered_spirit": "Tethered Spirit",
-  "entity.bc_additions.untethered_spirit": "Un-Tethered Spirit"
+  "entity.bc_additions.untethered_spirit": "Un-Tethered Spirit",
+  "item.bc_additions.token_of_luna_new_moon": "Token of Luna [New Moon]",
+  "item.bc_additions.token_of_luna_full_moon": "Token of Luna [Full Moon]",
+  "tooltip.bc_additions.token_of_luna_new_moon": "Locks an entity's age in place.",
+  "tooltip.bc_additions.token_of_luna_full_moon": "Releases a locked age to its mature state."
 }
