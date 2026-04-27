@@ -6,8 +6,10 @@ import com.builderscompanion.core.registry.tintedliquids.TintedLiquidsRegistry;
 import com.builderscompanion.core.item.tintedliquids.TintedWaterBucketItem;
 import com.builderscompanion.core.util.BCLogger;
 import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -16,7 +18,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.minecraftforge.event.entity.player.FillBucketEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -25,24 +29,23 @@ public class TintedBucketEvents {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onBucketFill(FillBucketEvent event) {
-        BCLogger.info("TintedBucketEvents: FillBucketEvent fired. emptyBucket={}, target={}",
-                event.getEmptyBucket(), event.getTarget());
+        //BCLogger.info("TintedBucketEvents: FillBucketEvent fired. emptyBucket={}, target={}",event.getEmptyBucket(), event.getTarget());
 
         // Only handle empty vanilla buckets
         ItemStack emptyBucket = event.getEmptyBucket();
         if (!emptyBucket.is(Items.BUCKET)) {
-            BCLogger.info("TintedBucketEvents: ignoring because emptyBucket is not vanilla BUCKET");
+            //BCLogger.info("TintedBucketEvents: ignoring because emptyBucket is not vanilla BUCKET");
             return;
         }
 
         Level level = event.getLevel();
         if (level.isClientSide()) {
-            BCLogger.info("TintedBucketEvents: ignoring on client");
+            //BCLogger.info("TintedBucketEvents: ignoring on client");
             return;
         }
 
         if (!(event.getTarget() instanceof BlockHitResult hit)) {
-            BCLogger.info("TintedBucketEvents: ignoring because target is not BlockHitResult");
+            //BCLogger.info("TintedBucketEvents: ignoring because target is not BlockHitResult");
             return;
         }
 
@@ -51,7 +54,7 @@ public class TintedBucketEvents {
 
         // Only source blocks
         if (!fluidState.isSource()) {
-            BCLogger.info("TintedBucketEvents: ignoring because fluid is not source at {}", pos);
+            //BCLogger.info("TintedBucketEvents: ignoring because fluid is not source at {}", pos);
             return;
         }
 
@@ -73,12 +76,12 @@ public class TintedBucketEvents {
         // CASE B: Vanilla water -> resolve from biome
         if (typeId == -1) {
             if (!fluidState.is(net.minecraft.world.level.material.Fluids.WATER)) {
-                BCLogger.info("TintedBucketEvents: ignoring because fluid is not vanilla water at {}", pos);
+                //BCLogger.info("TintedBucketEvents: ignoring because fluid is not vanilla water at {}", pos);
                 return;
             }
 
             typeId = TintedLiquids.resolveWaterType(level, pos);
-            BCLogger.info("TintedBucketEvents: resolved biome water typeId={} at {}", typeId, pos);
+            //BCLogger.info("TintedBucketEvents: resolved biome water typeId={} at {}", typeId, pos);
 
             if (typeId == TintedLiquids.defaultWaterTypeId()) {
                 return; // let vanilla bucket fill happen
@@ -90,15 +93,12 @@ public class TintedBucketEvents {
             return;
         }
 
-
         // Remove the source block like vanilla
         BlockState state = level.getBlockState(pos);
         if (state.getBlock() instanceof BucketPickup pickup) {
-            ItemStack removed = pickup.pickupBlock(level, pos, state);
-            BCLogger.info("TintedBucketEvents: pickupBlock returned {}", removed);
+            pickup.pickupBlock(level, pos, state);
         } else {
             BCLogger.warn("TintedBucketEvents: block at {} is not BucketPickup: {}", pos, state.getBlock());
-            // If this happens for vanilla water, something is very wrong with world/block state.
             return;
         }
 
@@ -115,7 +115,6 @@ public class TintedBucketEvents {
             player.swing(InteractionHand.MAIN_HAND, true);
         }
 
-        BCLogger.info("TintedBucketEvents: SUCCESS at {} -> typeId={} returning {}",
-                pos, typeId, tintedBucket);
+        //BCLogger.info("TintedBucketEvents: SUCCESS at {} -> typeId={} returning {}",pos, typeId, tintedBucket);
     }
 }

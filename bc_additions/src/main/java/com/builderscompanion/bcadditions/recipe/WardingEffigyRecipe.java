@@ -13,6 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CustomRecipe;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
 
@@ -29,7 +30,7 @@ public class WardingEffigyRecipe extends CustomRecipe {
         // Pattern:
         //  S
         // HBH
-        //  S
+        //  L
 
         ItemStack top = container.getItem(1);      // [0,1]
         ItemStack left = container.getItem(3);     // [1,0]
@@ -37,9 +38,8 @@ public class WardingEffigyRecipe extends CustomRecipe {
         ItemStack right = container.getItem(5);    // [1,2]
         ItemStack bottom = container.getItem(7);   // [2,1]
 
-        // Check skulls
+        // Check skull
         if (!top.is(BCAdditionsBlocks.ILLAGER_SKULL.get().asItem())) return false;
-        if (!bottom.is(BCAdditionsBlocks.ILLAGER_SKULL.get().asItem())) return false;
 
         // Check humerus
         if (!left.is(BCAdditionsItems.ILLAGER_HUMERUS.get())) return false;
@@ -48,6 +48,9 @@ public class WardingEffigyRecipe extends CustomRecipe {
         // Check ominous banner
         if (!center.is(Items.WHITE_BANNER)) return false;
         if (!isOminousBanner(center)) return false;
+
+        // Check lodestone
+        if (!bottom.is(Items.LODESTONE)) return false;
 
         // All other slots must be empty
         for (int i = 0; i < 9; i++) {
@@ -68,7 +71,6 @@ public class WardingEffigyRecipe extends CustomRecipe {
         ListTag patterns = blockEntityTag.getList("Patterns", 10);
         if (patterns.size() != 8) return false;
 
-        // Check each pattern matches the ominous banner
         String[] expectedPatterns = {"mr", "bs", "cs", "bo", "ms", "hh", "mc", "bo"};
         int[] expectedColors = {9, 8, 7, 8, 15, 8, 8, 15};
 
@@ -79,6 +81,17 @@ public class WardingEffigyRecipe extends CustomRecipe {
         }
 
         return true;
+    }
+
+    @Override
+    public NonNullList<Ingredient> getIngredients() {
+        NonNullList<Ingredient> ingredients = NonNullList.withSize(9, Ingredient.EMPTY);
+        ingredients.set(1, Ingredient.of(BCAdditionsBlocks.ILLAGER_SKULL.get().asItem()));
+        ingredients.set(3, Ingredient.of(BCAdditionsItems.ILLAGER_HUMERUS.get()));
+        ingredients.set(4, Ingredient.of(Items.WHITE_BANNER));
+        ingredients.set(5, Ingredient.of(BCAdditionsItems.ILLAGER_HUMERUS.get()));
+        ingredients.set(7, Ingredient.of(Items.LODESTONE));
+        return ingredients;
     }
 
     @Override

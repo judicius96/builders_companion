@@ -1,5 +1,7 @@
 package com.builderscompanion.bcadditions.config;
 
+//DEPRECATED
+
 import net.minecraftforge.common.ForgeConfigSpec;
 
 import java.util.Arrays;
@@ -41,8 +43,8 @@ public final class BCAdditionsConfig {
         // =========================
         // Glow Crystal settings
         // =========================
-        public final ForgeConfigSpec.IntValue glowCrystalMaxLights;
-        public final ForgeConfigSpec.IntValue glowCrystalLightsPerTick;
+        public final ForgeConfigSpec.IntValue glowCrystalBaseRadius;
+        public final ForgeConfigSpec.DoubleValue glowCrystalYMultiplier;
 
         // =========================
         // Budding Touch settings
@@ -76,6 +78,9 @@ public final class BCAdditionsConfig {
         public final ForgeConfigSpec.DoubleValue nonSpectralEctoplasmChance;     // default 0.80
         public final ForgeConfigSpec.DoubleValue spectralBonusChance1;           // default 0.33
         public final ForgeConfigSpec.DoubleValue spectralBonusChance2;           // default 0.33
+
+        //Silk Touch II
+        public final ForgeConfigSpec.BooleanValue enableSilkTouchII;
 
         Common(ForgeConfigSpec.Builder b) {
 
@@ -123,6 +128,10 @@ public final class BCAdditionsConfig {
                     .comment("Enable Ectoplasm module: Tethered Spirits, ectoplasm drops, and Spectral Sword yield bonuses.")
                     .define("ectoplasm", true);
 
+            enableSilkTouchII = b
+                    .comment("Enable Silk Touch II enchantment: allows harvesting spawners at level 2.")
+                    .define("silkTouchII", true);
+
             b.pop();
 
             b.push("patrol_ward");
@@ -132,13 +141,17 @@ public final class BCAdditionsConfig {
             b.pop();
 
             b.push("glow_crystal");
-            glowCrystalMaxLights = b
-                    .comment("Maximum number of minecraft:light blocks a single Glow Crystal can maintain at once.")
-                    .defineInRange("maxLights", 350, 0, 50000);
+            glowCrystalBaseRadius = b
+                    .comment("Base radius (blocks) for a stage 1 Glow Crystal.",
+                            "Each additional stage multiplies this by the stage number.",
+                            "Stage 1 = base, Stage 2 = base×2, Stage 3 = base×3, Stage 4 = base×4.")
+                    .defineInRange("baseRadius", 24, 8, 256);
 
-            glowCrystalLightsPerTick = b
-                    .comment("How many minecraft:light blocks a Glow Crystal can place per server tick cycle.")
-                    .defineInRange("lightsPerTick", 25, 0, 2000);
+            glowCrystalYMultiplier = b
+                    .comment("Vertical range multiplier relative to the horizontal radius.",
+                            "Default 0.5 means vertical reach = radius × 0.5.",
+                            "Stage 4 at default base 24: horizontal 96, vertical ±48.")
+                    .defineInRange("yMultiplier", 0.5, 0.1, 2.0);
             b.pop();
 
             b.push("budding_touch");

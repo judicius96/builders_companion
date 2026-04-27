@@ -36,5 +36,7 @@
   "item.bc_additions.token_of_luna_new_moon": "Token of Luna [New Moon]",
   "item.bc_additions.token_of_luna_full_moon": "Token of Luna [Full Moon]",
   "tooltip.bc_additions.token_of_luna_new_moon": "Locks an entity's age in place.",
-  "tooltip.bc_additions.token_of_luna_full_moon": "Releases a locked age to its mature state."
+  "tooltip.bc_additions.token_of_luna_full_moon": "Releases a locked age to its mature state.",
+  "item.bc_additions.palette_brush": "Palette Brush",
+  "enchantment.bc_additions.silk_touch_ii": "Silk Touch II"
 }

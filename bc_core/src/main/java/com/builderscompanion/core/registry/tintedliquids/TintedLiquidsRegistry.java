@@ -1,8 +1,10 @@
 package com.builderscompanion.core.registry.tintedliquids;
 
 import com.builderscompanion.core.BCCore;
+import com.builderscompanion.core.api.TintedBlockProperties;
 import com.builderscompanion.core.api.TintedLiquidProviderRegistry;
 import com.builderscompanion.core.util.BCLogger;
+
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -14,13 +16,10 @@ import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.level.material.MapColor;
 
 import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.minecraftforge.fluids.FluidType;
@@ -219,14 +218,7 @@ public class TintedLiquidsRegistry {
                 "tinted_water_block_" + idSuffix,
                 () -> new LiquidBlock(
                         () -> stillHolder[0].get(),
-                        BlockBehaviour.Properties.copy(Blocks.WATER)
-                                .mapColor(MapColor.WATER)
-                                .replaceable()
-                                .noCollission()
-                                .strength(100.0F)
-                                .noLootTable()
-                                .liquid()
-                                .lightLevel(state -> isRadiant(typeId) ? 12 : 0)
+                        TintedBlockProperties.createLiquidBlockProps(isRadiant(typeId))
                 )
         );
         liquidBlockRegistry.put(typeId, liquidBlock);

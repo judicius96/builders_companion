@@ -23,48 +23,8 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraftforge.eventbus.api.Cancelable;
 import net.minecraftforge.eventbus.api.Event;
 
-/**
- * Fired before a biome is placed in a chunk during world generation.
- *
- * <p>Listeners can modify which biome is placed by changing the biome field.
- * This allows mods like BC:Fluids to swap biomes based on water color or other criteria.
- *
- * <p><b>When is this fired?</b> This event is posted on the Forge event bus during
- * chunk generation, for each biome position in the chunk. It fires AFTER BC:Dimensions
- * has selected a biome but BEFORE it's actually placed.
- *
- * <p><b>Example Usage:</b>
- * <pre>{@code
- * @SubscribeEvent
- * public static void onBiomePlacement(BiomePlacementEvent event) {
- *     Holder<Biome> current = event.getBiome();
- *
- *     // Swap ocean biomes with warm ocean based on water color
- *     if (current.is(Biomes.OCEAN)) {
- *         int waterColor = getWaterColor(event.getBiomeX(), event.getBiomeZ());
- *         if (waterColor == 0xFF6B00) { // Warm color
- *             event.setBiome(getBiomeHolder(Biomes.WARM_OCEAN));
- *         }
- *     }
- * }
- * }</pre>
- *
- * <p><b>Performance Note:</b> This event fires very frequently (multiple times per
- * chunk during generation). Keep event handlers fast:
- * <ul>
- *   <li>Return early if no modification is needed</li>
- *   <li>Avoid expensive calculations</li>
- *   <li>Cache results when possible</li>
- * </ul>
- *
- * <p><b>Event Bus:</b> This event is posted on {@link net.minecraftforge.common.MinecraftForge#EVENT_BUS}.
- *
- * <p><b>Cancellable:</b> Yes. Cancelling this event will prevent the biome from
- * being placed and may result in air/void at that position. Only cancel if you know
- * what you're doing.
- *
- * @since 1.0.0
- */
+//Deprecated
+
 @Cancelable
 public class BiomePlacementEvent extends Event {
 

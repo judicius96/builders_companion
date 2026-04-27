@@ -134,7 +134,7 @@ public class TetheredSpiritEntity extends FlyingMob {
 
     @Override
     public boolean canBeCollidedWith() {
-        return true;
+        return false;
     }
 
     @Override

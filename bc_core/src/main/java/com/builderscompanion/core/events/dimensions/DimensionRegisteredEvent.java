@@ -20,39 +20,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.eventbus.api.Event;
 
-/**
- * Fired when a dimension is registered with BC:Dimensions.
- *
- * <p>Other mods can listen to this event to know when a custom dimension becomes
- * available and to access its configuration.
- *
- * <p><b>When is this fired?</b> This event is posted on the Forge event bus during
- * dimension registration, after configuration validation but before the dimension
- * is actually created in the world.
- *
- * <p><b>Example Usage:</b>
- * <pre>{@code
- * @SubscribeEvent
- * public static void onDimensionRegistered(DimensionRegisteredEvent event) {
- *     ResourceKey<Level> dimension = event.getDimension();
- *     DimensionConfig config = event.getConfig();
- *
- *     LOGGER.info("BC Dimension registered: {} with mode {}",
- *         dimension.location(), config.biomes.mode);
- *
- *     // Add custom structures to this dimension
- *     if (config.biomes.mode.equals("climate_grid")) {
- *         registerCustomStructures(dimension);
- *     }
- * }
- * }</pre>
- *
- * <p><b>Event Bus:</b> This event is posted on {@link net.minecraftforge.common.MinecraftForge#EVENT_BUS}.
- *
- * <p><b>Cancellable:</b> No, this event cannot be cancelled.
- *
- * @since 1.0.0
- */
+//Deprecated
+
 public class DimensionRegisteredEvent extends Event {
 
     private final ResourceKey<Level> dimension;

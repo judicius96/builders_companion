@@ -48,9 +48,14 @@ public class GlowShardItem extends Item {
         // Normal placement: place in the adjacent block space
         if (!level.getBlockState(placePos).canBeReplaced()) return InteractionResult.PASS;
 
+        boolean ceiling = face == Direction.DOWN;
+        boolean waterlogged = level.getFluidState(placePos).getType() == net.minecraft.world.level.material.Fluids.WATER;
+
         level.setBlock(placePos,
                 BCAdditionsBlocks.GLOW_CRYSTAL_GROWTH.get().defaultBlockState()
-                        .setValue(GlowCrystalGrowthBlock.STAGE, 1),
+                        .setValue(GlowCrystalGrowthBlock.STAGE, 1)
+                        .setValue(GlowCrystalGrowthBlock.CEILING, ceiling)
+                        .setValue(GlowCrystalGrowthBlock.WATERLOGGED, waterlogged),
                 3);
 
         if (!ctx.getPlayer().getAbilities().instabuild) {

@@ -13,17 +13,6 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
 
-/**
- * Builders Companion: Additions
- *
- * Adds additional content that didn't fit elsewhere.
- *
- * Current Content:
- * - Rose Quartz Geode (Biomes O' Plenty integration)
- * - Glow Crystals (growth chain + projector block)
- *
- * @version 1.0.0
- */
 @Mod(BCAdditions.MODID)
 public class BCAdditions {
     TagKey<?> unused = BCAdditionsTags.EntityTypes.TETHERED_SPIRIT_SOURCES;

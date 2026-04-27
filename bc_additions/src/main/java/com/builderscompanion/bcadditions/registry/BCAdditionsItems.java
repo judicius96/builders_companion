@@ -15,9 +15,6 @@ import com.builderscompanion.bcadditions.item.SpectralIngotItem;
 import com.builderscompanion.bcadditions.item.SpectralSwordItem;
 import com.builderscompanion.bcadditions.item.LotusBlossomItem;
 import com.builderscompanion.bcadditions.item.SpectralPickaxeItem;
-import com.builderscompanion.bcadditions.item.SpectralShovelItem;
-import com.builderscompanion.bcadditions.item.SpectralAxeItem;
-import com.builderscompanion.bcadditions.item.SpectralHoeItem;
 
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;

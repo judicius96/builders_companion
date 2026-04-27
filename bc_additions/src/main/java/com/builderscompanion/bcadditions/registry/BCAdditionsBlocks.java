@@ -4,12 +4,15 @@ import com.builderscompanion.bcadditions.BCAdditions;
 import com.builderscompanion.bcadditions.block.BuddingGlowCrystalBlock;
 import com.builderscompanion.bcadditions.block.GlowCrystalBlock;
 import com.builderscompanion.bcadditions.block.BuddingRoseQuartzBlock;
+import com.builderscompanion.bcadditions.block.GlowCrystalLightBlock;
 import com.builderscompanion.bcadditions.block.IllagerSkullBlock;
 import com.builderscompanion.bcadditions.block.WardingCoreBlock;
 import com.builderscompanion.bcadditions.block.WardingEffigyBlock;
+import com.builderscompanion.bcadditions.item.IllagerSkullItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.AmethystClusterBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SkullBlock;
@@ -61,7 +64,7 @@ public final class BCAdditionsBlocks {
                             .sound(SoundType.AMETHYST)
                             .randomTicks()
                             .requiresCorrectToolForDrops()
-                            .lightLevel(state -> 2)
+                            .lightLevel(state -> 10)
             )
     );
 
@@ -132,11 +135,31 @@ public final class BCAdditionsBlocks {
             "glow_crystal_growth",
             () -> new com.builderscompanion.bcadditions.block.GlowCrystalGrowthBlock(
                     BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.COLOR_LIGHT_BLUE)
+                            .mapColor(MapColor.COLOR_YELLOW)
                             .noOcclusion()
                             .strength(0.3F)
                             .sound(SoundType.AMETHYST)
-                            .lightLevel(s -> 6) // optional
+                            .lightLevel(s -> switch (s.getValue(
+                                    com.builderscompanion.bcadditions.block.GlowCrystalGrowthBlock.STAGE)) {
+                                case 4 -> 15;
+                                case 3 -> 12;
+                                case 2 -> 9;
+                                default -> 6;
+                            })
+            )
+    );
+
+    //Glow Crystal Light
+    public static final RegistryObject<Block> GLOW_CRYSTAL_LIGHT = register(
+            "glow_crystal_light",
+            () -> new GlowCrystalLightBlock(
+                    BlockBehaviour.Properties.of()
+                            .noCollission()
+                            .noOcclusion()
+                            .lightLevel(state -> 15)
+                            .strength(0.0F)
+                            .noLootTable()
+                            .air()
             )
     );
 
@@ -148,7 +171,6 @@ public final class BCAdditionsBlocks {
                     BlockBehaviour.Properties.of()
                             .strength(1.5F)
                             .sound(SoundType.AMETHYST)
-                            .requiresCorrectToolForDrops()
                             .randomTicks()
             )
     );
@@ -174,13 +196,20 @@ public final class BCAdditionsBlocks {
             )
     );
 
-    public static final RegistryObject<Block> ILLAGER_SKULL = register(
+    public static final RegistryObject<Block> ILLAGER_SKULL = BLOCKS.register(
             "illager_skull",
             () -> new IllagerSkullBlock(
                     BlockBehaviour.Properties.of()
                             .strength(1.0F)
                             .sound(SoundType.BONE_BLOCK)
                             .noOcclusion()
+            )
+    );
+
+    public static final RegistryObject<Item> ILLAGER_SKULL_ITEM = ITEMS.register(
+            "illager_skull",
+            () -> new IllagerSkullItem(
+                    new Item.Properties().rarity(Rarity.UNCOMMON)
             )
     );
 

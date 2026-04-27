@@ -1,8 +1,12 @@
 {
   "variants": {
-    "stage=1": { "model": "bc_additions:block/glow_crystal_growth_p1" },
-    "stage=2": { "model": "bc_additions:block/glow_crystal_growth_p2" },
-    "stage=3": { "model": "bc_additions:block/glow_crystal_growth_p3" },
-    "stage=4": { "model": "bc_additions:block/glow_crystal_growth_p4" }
+    "ceiling=false,stage=1": { "model": "bc_additions:block/glow_crystal_growth_p1" },
+    "ceiling=false,stage=2": { "model": "bc_additions:block/glow_crystal_growth_p2" },
+    "ceiling=false,stage=3": { "model": "bc_additions:block/glow_crystal_growth_p3" },
+    "ceiling=false,stage=4": { "model": "bc_additions:block/glow_crystal_growth_p4" },
+    "ceiling=true,stage=1": { "model": "bc_additions:block/glow_crystal_growth_p1", "x": 180 },
+    "ceiling=true,stage=2": { "model": "bc_additions:block/glow_crystal_growth_p2", "x": 180 },
+    "ceiling=true,stage=3": { "model": "bc_additions:block/glow_crystal_growth_p3", "x": 180 },
+    "ceiling=true,stage=4": { "model": "bc_additions:block/glow_crystal_growth_p4", "x": 180 }
   }
 }

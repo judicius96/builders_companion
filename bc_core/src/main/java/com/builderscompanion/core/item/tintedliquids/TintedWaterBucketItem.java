@@ -82,15 +82,52 @@ public class TintedWaterBucketItem extends BucketItem {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-
-        BlockHitResult hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.NONE);
-        if (hit.getType() != HitResult.Type.BLOCK) {
-            return InteractionResultHolder.pass(stack);
-        }
-
         int typeId = getTypeId(stack);
         if (!isValidTypeId(typeId)) {
             return InteractionResultHolder.fail(stack);
+        }
+
+        // Check if we're looking at a fluid source block
+        BlockHitResult fluidHit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
+        if (fluidHit.getType() == HitResult.Type.BLOCK) {
+            BlockPos fluidPos = fluidHit.getBlockPos();
+            net.minecraft.world.level.material.FluidState fluidState = level.getFluidState(fluidPos);
+            if (fluidState.isSource()) {
+                // Vanilla water: void tinted water, return empty bucket
+                if (fluidState.is(Fluids.WATER)) {
+                    player.playSound(net.minecraft.sounds.SoundEvents.BUCKET_FILL, 1.0f, 1.0f);
+                    if (!level.isClientSide) {
+                        if (!player.getAbilities().instabuild) {
+                            return InteractionResultHolder.success(new ItemStack(Items.BUCKET));
+                        }
+                    }
+                    return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+                }
+                // Matching tinted water source: return empty bucket, leave source intact
+                net.minecraft.resources.ResourceLocation fluidKey =
+                        net.minecraftforge.registries.ForgeRegistries.FLUIDS.getKey(fluidState.getType());
+                if (fluidKey != null && fluidKey.getNamespace().equals("bc_core")) {
+                    String path = fluidKey.getPath();
+                    try {
+                        int worldTypeId = Integer.parseInt(path.substring(path.lastIndexOf('_') + 1));
+                        if (worldTypeId == typeId) {
+                            player.playSound(net.minecraft.sounds.SoundEvents.BUCKET_FILL, 1.0f, 1.0f);
+                            if (!level.isClientSide) {
+                                if (!player.getAbilities().instabuild) {
+                                    return InteractionResultHolder.success(new ItemStack(Items.BUCKET));
+                                }
+                            }
+                            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+                        }
+                    } catch (NumberFormatException ignored) {}
+                }
+            }
+        }
+
+        // Placement logic
+        BlockHitResult hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.NONE);
+        if (hit.getType() != HitResult.Type.BLOCK) {
+            return InteractionResultHolder.pass(stack);
         }
 
         LiquidBlock liquidBlock = TintedLiquidsRegistry.LIQUID_BLOCKS[typeId];
@@ -121,18 +158,16 @@ public class TintedWaterBucketItem extends BucketItem {
             return InteractionResultHolder.fail(stack);
         }
 
+        player.playSound(net.minecraft.sounds.SoundEvents.BUCKET_EMPTY, 1.0f, 1.0f);
         if (!level.isClientSide) {
             BlockState placeState = liquidBlock.defaultBlockState();
-
             if (placeState.hasProperty(LiquidBlock.LEVEL)) {
                 placeState = placeState.setValue(LiquidBlock.LEVEL, 0);
             }
-
             boolean placed = level.setBlock(placePos, placeState, 11);
             if (!placed) {
                 return InteractionResultHolder.fail(stack);
             }
-
             if (!player.getAbilities().instabuild) {
                 return InteractionResultHolder.success(new ItemStack(Items.BUCKET));
             }
