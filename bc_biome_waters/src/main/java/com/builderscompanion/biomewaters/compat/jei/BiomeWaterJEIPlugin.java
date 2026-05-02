@@ -39,7 +39,7 @@ public class BiomeWaterJEIPlugin implements IModPlugin {
                 continue;
             }
 
-            System.out.println("TypeId " + typeId + ": registering with " + tooltipLines.size() + " lines");
+            //System.out.println("TypeId " + typeId + ": registering with " + tooltipLines.size() + " lines");
 
             FluidStack fluidStack = new FluidStack(fluid, 1000);
             registration.addIngredientInfo(
