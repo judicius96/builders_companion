@@ -1,9 +1,10 @@
-package com.builderscompanion.dyedwaters.recipe;
+package com.builderscompanion.dyedwaters.recipes;
 
 import com.builderscompanion.core.item.tintedliquids.TintedWaterBucketItem;
 import com.builderscompanion.core.registry.tintedliquids.TintedIdRanges;
 import com.builderscompanion.core.registry.tintedliquids.TintedLiquidsItems;
 import com.builderscompanion.dyedwaters.registry.DyedColorRegistry;
+import com.builderscompanion.dyedwaters.registry.RecipeRegistry;
 import com.google.gson.JsonObject;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
@@ -46,7 +47,7 @@ public class DyedWaterRecipes extends CustomRecipe {
 
     @Override
     public RecipeSerializer<?> getSerializer() {
-        return com.builderscompanion.dyedwaters.recipes.RecipeRegistry.DYED_WATER_SERIALIZER.get();
+        return RecipeRegistry.DYED_WATER_SERIALIZER.get();
     }
 
     @Override
@@ -708,10 +709,10 @@ public class DyedWaterRecipes extends CustomRecipe {
         public abstract ItemStack assemble(CraftingContainer container);
     }
 
-    public static class Serializer implements RecipeSerializer<com.builderscompanion.dyedwaters.recipe.DyedWaterRecipes> {
+    public static class Serializer implements RecipeSerializer<DyedWaterRecipes> {
 
         @Override
-        public com.builderscompanion.dyedwaters.recipe.DyedWaterRecipes fromJson(ResourceLocation id, JsonObject json) {
+        public DyedWaterRecipes fromJson(ResourceLocation id, JsonObject json) {
             CraftingBookCategory category = CraftingBookCategory.CODEC.byName(
                     json.has("category") ? json.get("category").getAsString() : "misc",
                     CraftingBookCategory.MISC
@@ -720,18 +721,18 @@ public class DyedWaterRecipes extends CustomRecipe {
             String variantName = json.has("variant") ? json.get("variant").getAsString() : "BASE_DYE";
             RecipeVariant variant = RecipeVariant.valueOf(variantName.toUpperCase());
 
-            return new com.builderscompanion.dyedwaters.recipe.DyedWaterRecipes(id, category, variant);
+            return new DyedWaterRecipes(id, category, variant);
         }
 
         @Override
-        public com.builderscompanion.dyedwaters.recipe.DyedWaterRecipes fromNetwork(ResourceLocation id, FriendlyByteBuf buffer) {
+        public DyedWaterRecipes fromNetwork(ResourceLocation id, FriendlyByteBuf buffer) {
             CraftingBookCategory category = buffer.readEnum(CraftingBookCategory.class);
             RecipeVariant variant = buffer.readEnum(RecipeVariant.class);
-            return new com.builderscompanion.dyedwaters.recipe.DyedWaterRecipes(id, category, variant);
+            return new DyedWaterRecipes(id, category, variant);
         }
 
         @Override
-        public void toNetwork(FriendlyByteBuf buffer, com.builderscompanion.dyedwaters.recipe.DyedWaterRecipes recipe) {
+        public void toNetwork(FriendlyByteBuf buffer, DyedWaterRecipes recipe) {
             buffer.writeEnum(recipe.category());
             buffer.writeEnum(recipe.variant);
         }

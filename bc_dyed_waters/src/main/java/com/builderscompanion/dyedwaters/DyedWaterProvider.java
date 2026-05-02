@@ -1,4 +1,4 @@
-package com.builderscompanion.dyedwaters.provider;
+package com.builderscompanion.dyedwaters;
 
 import com.builderscompanion.core.api.TintedLiquidProvider;
 import com.builderscompanion.core.registry.tintedliquids.TintedIdRanges;

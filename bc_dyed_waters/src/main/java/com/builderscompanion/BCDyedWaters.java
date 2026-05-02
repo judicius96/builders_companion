@@ -1,10 +1,10 @@
-package com.builderscompanion.dyedwaters;
+package com.builderscompanion;
 
 import com.builderscompanion.core.api.TintedLiquidProviderRegistry;
 import com.builderscompanion.core.registry.tintedliquids.TintedLiquidsRegistry;
 import com.builderscompanion.core.util.BCLogger;
-import com.builderscompanion.dyedwaters.provider.DyedWaterProvider;
-import com.builderscompanion.dyedwaters.recipes.RecipeRegistry;
+import com.builderscompanion.dyedwaters.DyedWaterProvider;
+import com.builderscompanion.dyedwaters.registry.RecipeRegistry;
 import com.builderscompanion.dyedwaters.registry.DyedColorRegistry;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;

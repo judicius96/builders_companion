@@ -1,6 +1,7 @@
-package com.builderscompanion.dyedwaters.recipes;
+package com.builderscompanion.dyedwaters.registry;
 
-import com.builderscompanion.dyedwaters.BCDyedWaters;
+import com.builderscompanion.BCDyedWaters;
+import com.builderscompanion.dyedwaters.recipes.DyedWaterRecipes;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraftforge.registries.DeferredRegister;
@@ -15,11 +16,11 @@ public class RecipeRegistry {
     public static final DeferredRegister<RecipeType<?>> TYPES =
             DeferredRegister.create(ForgeRegistries.RECIPE_TYPES, BCDyedWaters.MODID);
 
-    public static final RegistryObject<RecipeType<com.builderscompanion.dyedwaters.recipe.DyedWaterRecipes>> DYED_WATER_TYPE =
-            TYPES.register("dyed_water", () -> new RecipeType<com.builderscompanion.dyedwaters.recipe.DyedWaterRecipes>() {});
+    public static final RegistryObject<RecipeType<DyedWaterRecipes>> DYED_WATER_TYPE =
+            TYPES.register("dyed_water", () -> new RecipeType<DyedWaterRecipes>() {});
 
-    public static final com.builderscompanion.dyedwaters.recipe.DyedWaterRecipes.Serializer SERIALIZER_INSTANCE = new com.builderscompanion.dyedwaters.recipe.DyedWaterRecipes.Serializer();
+    public static final DyedWaterRecipes.Serializer SERIALIZER_INSTANCE = new DyedWaterRecipes.Serializer();
 
-    public static final RegistryObject<RecipeSerializer<com.builderscompanion.dyedwaters.recipe.DyedWaterRecipes>> DYED_WATER_SERIALIZER =
+    public static final RegistryObject<RecipeSerializer<DyedWaterRecipes>> DYED_WATER_SERIALIZER =
             SERIALIZERS.register("dyed_water", () -> SERIALIZER_INSTANCE);
 }

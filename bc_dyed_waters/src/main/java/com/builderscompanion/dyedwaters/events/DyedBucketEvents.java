@@ -4,7 +4,6 @@ import com.builderscompanion.core.item.tintedliquids.TintedWaterBucketItem;
 import com.builderscompanion.core.registry.tintedliquids.TintedIdRanges;
 import com.builderscompanion.core.registry.tintedliquids.TintedLiquidsItems;
 import com.builderscompanion.core.registry.tintedliquids.TintedLiquidsRegistry;
-import com.builderscompanion.core.util.BCLogger;
 import com.builderscompanion.dyedwaters.registry.DyedColorRegistry;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
