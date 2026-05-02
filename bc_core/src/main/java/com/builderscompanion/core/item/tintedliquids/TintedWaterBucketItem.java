@@ -1,6 +1,7 @@
 package com.builderscompanion.core.item.tintedliquids;
 
 import com.builderscompanion.core.api.TintedLiquidProviderRegistry;
+import com.builderscompanion.core.compat.FluidloggedCompat;
 import com.builderscompanion.core.registry.tintedliquids.TintedLiquidsRegistry;
 import com.builderscompanion.core.util.BCLogger;
 import net.minecraft.core.BlockPos;
@@ -15,6 +16,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
@@ -34,19 +36,16 @@ public class TintedWaterBucketItem extends BucketItem {
 
     @Override
     public Component getName(ItemStack stack){
-        //check for JEI display marker
         if (stack.hasTag() && stack.getTag().contains("DisplayRecipe", 8)) {
             String variant = stack.getTag().getString("DisplayRecipe");
             return Component.literal(variant + " Water Bucket");
         }
 
-        // 2️⃣ Normal runtime naming
         int rawTypeId = getTypeId(stack);
         if (!isValidTypeId(rawTypeId)) {
             return Component.literal("Tinted Water Bucket");
         }
 
-        // Normalize dye variants back to the base dye id for naming
         int baseTypeId = normalizeForNaming(rawTypeId);
 
         Component baseName = TintedLiquidProviderRegistry.getDisplayName(baseTypeId);
@@ -54,7 +53,6 @@ public class TintedWaterBucketItem extends BucketItem {
             return Component.literal("Tinted Water Bucket");
         }
 
-        // Optional suffix so the four states actually read differently in-game
         String prefix = variantPrefix(rawTypeId);
         return prefix.isEmpty() ? baseName : Component.literal(prefix + baseName.getString());
     }
@@ -70,7 +68,6 @@ public class TintedWaterBucketItem extends BucketItem {
 
         int baseTypeId = normalizeForNaming(rawTypeId);
 
-        // Delegate to provider using base id (so you get the correct dye/biome name)
         List<Component> lines = TintedLiquidProviderRegistry.getTooltipLines(baseTypeId);
         if (lines != null && !lines.isEmpty()) {
             tooltip.addAll(lines);
@@ -83,6 +80,7 @@ public class TintedWaterBucketItem extends BucketItem {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         int typeId = getTypeId(stack);
+
         if (!isValidTypeId(typeId)) {
             return InteractionResultHolder.fail(stack);
         }
@@ -137,9 +135,30 @@ public class TintedWaterBucketItem extends BucketItem {
         }
 
         BlockPos clicked = hit.getBlockPos();
-        BlockPos placePos;
-
         BlockState clickedState = level.getBlockState(clicked);
+
+        // ===== Fluidlogged Compat =====
+
+        // Check clicked block first before position adjustment
+        if (clickedState.getBlock() instanceof SimpleWaterloggedBlock && FluidloggedCompat.isLoaded()) {
+            if (!level.mayInteract(player, clicked)) {
+                return InteractionResultHolder.fail(stack);
+            }
+            if (!player.mayUseItemAt(clicked, hit.getDirection(), stack)) {
+                return InteractionResultHolder.fail(stack);
+            }
+            if (!level.isClientSide) {
+                FluidloggedCompat.placeFluid(level, clicked, typeId);
+                if (!player.getAbilities().instabuild) {
+                    return InteractionResultHolder.success(new ItemStack(Items.BUCKET));
+                }
+            }
+            player.playSound(net.minecraft.sounds.SoundEvents.BUCKET_EMPTY, 1.0f, 1.0f);
+            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+        }
+
+        // Standard placement path
+        BlockPos placePos;
         if (clickedState.canBeReplaced()) {
             placePos = clicked;
         } else {
@@ -188,17 +207,12 @@ public class TintedWaterBucketItem extends BucketItem {
         return typeId >= 0 && typeId < MAX_TYPE_ID;
     }
 
-    /**
-     * For dyes, collapse the 4-variant ids back to the base dye id for display lookups.
-     * For non-dyes, returns unchanged.
-     */
     private static int normalizeForNaming(int typeId) {
         if (!isDyeType(typeId)) return typeId;
         return typeId - ((typeId - DYE_START) & 3);
     }
 
     private static boolean isDyeType(int typeId) {
-        // Clamp Logic (start at DYE_START, 4-wide blocks)
         return typeId >= DYE_START;
     }
 

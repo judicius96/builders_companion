@@ -3,8 +3,10 @@ package com.builderscompanion.core.registry.tintedliquids;
 import com.builderscompanion.core.BCCore;
 import com.builderscompanion.core.api.TintedBlockProperties;
 import com.builderscompanion.core.api.TintedLiquidProviderRegistry;
+import com.builderscompanion.core.block.tintedliquids.TintedCauldronBlock;
+import com.builderscompanion.core.block.tintedliquids.TintedIceBlock;
+import com.builderscompanion.core.block.tintedliquids.TintedWaterBlock;
 import com.builderscompanion.core.util.BCLogger;
-
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -16,7 +18,9 @@ import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
@@ -34,9 +38,7 @@ import java.util.Map;
 
 public class TintedLiquidsRegistry {
 
-    /* -------------------------------------------------------------------------
-     * Deferred Registers
-     * ------------------------------------------------------------------------- */
+    // ===== Deferred Registers =====
 
     public static final DeferredRegister<FluidType> FLUID_TYPES =
             DeferredRegister.create(ForgeRegistries.Keys.FLUID_TYPES, BCCore.MODID);
@@ -47,21 +49,30 @@ public class TintedLiquidsRegistry {
     public static final DeferredRegister<Block> BLOCKS =
             DeferredRegister.create(ForgeRegistries.BLOCKS, BCCore.MODID);
 
-    /* -------------------------------------------------------------------------
-     * Internal Registries
-     * ------------------------------------------------------------------------- */
+    // ===== Singleton Blocks =====
+
+    public static final RegistryObject<TintedCauldronBlock> TINTED_CAULDRON_BLOCK =
+            BLOCKS.register("tinted_water_cauldron",
+                    () -> new TintedCauldronBlock(
+                            BlockBehaviour.Properties.copy(Blocks.CAULDRON).noOcclusion()
+                    ));
+
+    public static final RegistryObject<TintedIceBlock> TINTED_ICE_BLOCK =
+            BLOCKS.register("tinted_ice",
+                    () -> new TintedIceBlock(
+                            TintedBlockProperties.createIceBlockProps()
+                    ));
+
+    // ===== Internal Registries =====
 
     private static final Map<Integer, RegistryObject<FluidType>> fluidTypeRegistry = new HashMap<>();
     private static final Map<Integer, RegistryObject<ForgeFlowingFluid>> stillFluidRegistry = new HashMap<>();
     private static final Map<Integer, RegistryObject<ForgeFlowingFluid>> flowingFluidRegistry = new HashMap<>();
-    private static final Map<Integer, RegistryObject<LiquidBlock>> liquidBlockRegistry = new HashMap<>();
+    private static final Map<Integer, RegistryObject<TintedWaterBlock>> liquidBlockRegistry = new HashMap<>();
 
-    // Store colors that providers will set
     private static final Map<Integer, Integer> colorOverrides = new HashMap<>();
 
-    /* -------------------------------------------------------------------------
-     * Public Lookup Arrays
-     * ------------------------------------------------------------------------- */
+    // ===== Public Lookup Arrays =====
 
     public static final FluidType[] FLUID_TYPES_ARRAY =
             new FluidType[TintedIdRanges.MAX_TYPE_ID];
@@ -72,13 +83,10 @@ public class TintedLiquidsRegistry {
     public static final Fluid[] FLOWING_FLUIDS =
             new Fluid[TintedIdRanges.MAX_TYPE_ID];
 
-    public static final LiquidBlock[] LIQUID_BLOCKS =
-            new LiquidBlock[TintedIdRanges.MAX_TYPE_ID];
+    public static final TintedWaterBlock[] LIQUID_BLOCKS =
+            new TintedWaterBlock[TintedIdRanges.MAX_TYPE_ID];
 
-
-    /* -------------------------------------------------------------------------
-     * Dye Variant Helpers
-     * ------------------------------------------------------------------------- */
+    // ===== Dye Variant Helpers =====
 
     private static boolean isDyeType(int typeId) {
         return typeId >= TintedIdRanges.DYE_START && typeId < TintedIdRanges.DYE_END_EXCLUSIVE;
@@ -86,7 +94,7 @@ public class TintedLiquidsRegistry {
 
     private static int dyeVariant(int typeId) {
         if (!isDyeType(typeId)) return 0;
-        return (typeId - TintedIdRanges.DYE_START) & 3; // 0..3
+        return (typeId - TintedIdRanges.DYE_START) & 3;
     }
 
     private static boolean isInfused(int typeId) {
@@ -109,27 +117,16 @@ public class TintedLiquidsRegistry {
         };
     }
 
-    /* -------------------------------------------------------------------------
-     * Pre-Registration with Provider Color Support
-     * ------------------------------------------------------------------------- */
+    // ===== Pre-Registration =====
 
-    /**
-     * Pre-registers ALL type IDs in the defined ranges.
-     * This prevents "Registry Object not present" crashes.
-     *
-     * Biome range: 0 to BIOME_TINT_CAP-1 (includes headroom)
-     * Dye range: DYE_START to 243 (actual usage, not full capacity)
-     */
     public static void registerAllTypeIds() {
         BCLogger.info("Pre-registering tinted water ID ranges...");
 
-        // Pre-register FULL biome capacity (including headroom slots)
         for (int typeId = 0; typeId < TintedIdRanges.BIOME_TINT_CAP; typeId++) {
             registerSingleType(typeId);
         }
         BCLogger.info("  Pre-registered biome range: 0-{}", TintedIdRanges.BIOME_TINT_CAP - 1);
 
-        // Pre-register dye range (only up to 243, not full capacity to avoid extra fluids)
         for (int typeId = TintedIdRanges.DYE_START; typeId <= 243; typeId++) {
             registerSingleType(typeId);
         }
@@ -138,20 +135,14 @@ public class TintedLiquidsRegistry {
         BCLogger.info("Pre-registration complete. {} total type IDs registered.", fluidTypeRegistry.size());
     }
 
-    /**
-     * Register a single type ID with default properties.
-     * Colors are looked up from colorOverrides map (set by providers).
-     */
     private static void registerSingleType(int typeId) {
-        // Skip if already registered
         if (fluidTypeRegistry.containsKey(typeId)) {
             return;
         }
 
         final String idSuffix = String.format("%03d", typeId);
-        final int defaultRgb = 0x3F76E4; // Fallback blue
+        final int defaultRgb = 0x3F76E4;
 
-        /* ---------------- FluidType ---------------- */
         RegistryObject<FluidType> fluidType = FLUID_TYPES.register(
                 "tinted_water_" + idSuffix,
                 () -> new FluidType(FluidType.Properties.create()
@@ -160,7 +151,6 @@ public class TintedLiquidsRegistry {
 
                     @Override
                     public Component getDescription() {
-                        // Runtime lookup from provider registry
                         Component baseName = TintedLiquidProviderRegistry.getDisplayName(typeId);
                         if (baseName == null) {
                             return Component.literal("Tinted Water #" + typeId);
@@ -199,7 +189,6 @@ public class TintedLiquidsRegistry {
 
                             @Override
                             public int getTintColor() {
-                                // Use color override if set by provider, otherwise default
                                 int rgb = colorOverrides.getOrDefault(typeId, defaultRgb);
                                 return 0xFF000000 | rgb;
                             }
@@ -209,21 +198,19 @@ public class TintedLiquidsRegistry {
         );
         fluidTypeRegistry.put(typeId, fluidType);
 
-        /* ---------------- Still / Flowing Fluids ---------------- */
         final RegistryObject<ForgeFlowingFluid>[] stillHolder = new RegistryObject[1];
         final RegistryObject<ForgeFlowingFluid>[] flowingHolder = new RegistryObject[1];
 
-        /* ---------------- Liquid Block ---------------- */
-        RegistryObject<LiquidBlock> liquidBlock = BLOCKS.register(
+        RegistryObject<TintedWaterBlock> liquidBlock = BLOCKS.register(
                 "tinted_water_block_" + idSuffix,
-                () -> new LiquidBlock(
+                () -> new TintedWaterBlock(
                         () -> stillHolder[0].get(),
-                        TintedBlockProperties.createLiquidBlockProps(isRadiant(typeId))
+                        TintedBlockProperties.createLiquidBlockProps(isRadiant(typeId)),
+                        typeId
                 )
         );
         liquidBlockRegistry.put(typeId, liquidBlock);
 
-        /* ---------------- ForgeFlowingFluid.Properties ---------------- */
         ForgeFlowingFluid.Properties props = new ForgeFlowingFluid.Properties(
                 fluidType,
                 () -> stillHolder[0].get(),
@@ -235,7 +222,6 @@ public class TintedLiquidsRegistry {
                 .tickRate(5)
                 .explosionResistance(100.0F);
 
-        /* ---------------- Still / Flowing Fluids (ACTUAL REGISTRATION) ---------------- */
         RegistryObject<ForgeFlowingFluid> still = FLUIDS.register(
                 "tinted_water_still_" + idSuffix,
                 () -> new TintedSource(props)
@@ -251,9 +237,7 @@ public class TintedLiquidsRegistry {
         flowingFluidRegistry.put(typeId, flowing);
     }
 
-    /* -------------------------------------------------------------------------
-     * Provider Registration
-     * ------------------------------------------------------------------------- */
+    // ===== Provider Registration =====
 
     public static class ColorRegistration {
         public final int typeId;
@@ -267,10 +251,6 @@ public class TintedLiquidsRegistry {
         }
     }
 
-    /**
-     * Providers call this to register their colors.
-     * Now stores colors in the map instead of registering fluids directly.
-     */
     public static void registerColors(List<ColorRegistration> colors) {
         BCLogger.info("Storing {} color overrides from provider...", colors.size());
 
@@ -281,9 +261,7 @@ public class TintedLiquidsRegistry {
         BCLogger.info("Color overrides stored for {} fluids.", colors.size());
     }
 
-    /* -------------------------------------------------------------------------
-     * Array Population
-     * ------------------------------------------------------------------------- */
+    // ===== Array Population =====
 
     public static void populateArrays() {
         BCLogger.info("populateArrays() called. Registry sizes:");
@@ -307,14 +285,8 @@ public class TintedLiquidsRegistry {
         BCLogger.info("Populated fluid arrays for {} types", fluidTypeRegistry.size());
     }
 
-    /* -------------------------------------------------------------------------
-     * Custom Forge Fluids
-     * ------------------------------------------------------------------------- */
+    // ===== Custom Forge Fluids =====
 
-    /**
-     * Source variant.
-     * For vanilla-like behavior, respect the water source conversion gamerule.
-     */
     private static class TintedSource extends ForgeFlowingFluid.Source {
         public TintedSource(Properties properties) {
             super(properties);
@@ -331,27 +303,14 @@ public class TintedLiquidsRegistry {
         }
 
         @Override
-        protected void beforeDestroyingBlock(LevelAccessor level, BlockPos pos, BlockState state) {
-            // vanilla-style no-op for water
-        }
+        protected void beforeDestroyingBlock(LevelAccessor level, BlockPos pos, BlockState state) {}
 
         @Override
-        protected boolean canBeReplacedWith(
-                FluidState state,
-                BlockGetter level,
-                BlockPos pos,
-                Fluid fluid,
-                Direction direction
-        ) {
-            // Vanilla water behavior: can be replaced from below by NON-water.
+        protected boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, Fluid fluid, Direction direction) {
             return direction == Direction.DOWN && !fluid.is(FluidTags.WATER);
         }
     }
 
-    /**
-     * Flowing variant.
-     * Enables infinite source creation, controlled by the vanilla gamerule.
-     */
     private static class TintedFlowing extends ForgeFlowingFluid.Flowing {
         public TintedFlowing(Properties properties) {
             super(properties);
@@ -368,19 +327,10 @@ public class TintedLiquidsRegistry {
         }
 
         @Override
-        protected void beforeDestroyingBlock(LevelAccessor level, BlockPos pos, BlockState state) {
-            // vanilla-style no-op for water
-        }
+        protected void beforeDestroyingBlock(LevelAccessor level, BlockPos pos, BlockState state) {}
 
         @Override
-        protected boolean canBeReplacedWith(
-                FluidState state,
-                BlockGetter level,
-                BlockPos pos,
-                Fluid fluid,
-                Direction direction
-        ) {
-            // Vanilla water behavior: can be replaced from below by NON-water.
+        protected boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, Fluid fluid, Direction direction) {
             return direction == Direction.DOWN && !fluid.is(FluidTags.WATER);
         }
     }

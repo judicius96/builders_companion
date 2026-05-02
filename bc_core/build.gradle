@@ -47,6 +47,7 @@ repositories {
 
 dependencies {
     embed 'org.yaml:snakeyaml:2.2'
+    compileOnly files('libs/fluidlogged-2.0.1-beta.2-forge-mc1.20.1.jar')
 
 
 }
